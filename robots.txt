@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://romancegayplus.com.br/sitemap.xml
