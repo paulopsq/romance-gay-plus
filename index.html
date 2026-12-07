@@ -261,6 +261,36 @@
       .book-synopsis { margin: 16px 0 0; color: var(--ink-soft); max-width: 56ch; }
       .biblio-note { margin: 26px 0 0; text-align: center; color: var(--ink-mute); font-size: 1.02rem; }
       .biblio-note strong { color: var(--ink-soft); }
+      .readera-note {
+        display: flex; gap: 14px; align-items: flex-start;
+        background: rgba(124, 58, 237, 0.14); border: 1px solid rgba(168, 85, 247, 0.45);
+        border-radius: 14px; padding: 16px 18px; margin: 0 0 28px;
+        color: var(--ink-soft); font-size: 1rem; line-height: 1.5;
+      }
+      .readera-note svg { flex: none; width: 24px; height: 24px; stroke: var(--magenta-bright); margin-top: 2px; }
+      .readera-note strong { color: #fff; }
+      .readera-note--short { margin: 20px 0 0; }
+
+      /* ---------- Lançamento da Semana ---------- */
+      .lancamento-sec { background: var(--bg-deep); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+      .lancamento-head { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 36px; }
+      .lancamento-head h2 { font-size: clamp(1.9rem, 4.4vw, 2.6rem); line-height: 1.08; margin: 0; font-weight: 800; letter-spacing: -0.015em; }
+      .novo-badge {
+        display: inline-block; background: var(--purple-bright); color: #fff; font-weight: 800;
+        font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase;
+        padding: 7px 14px; border-radius: 999px;
+      }
+      .lancamento-card {
+        display: grid; grid-template-columns: 360px 1fr; gap: 44px; align-items: center;
+        background: linear-gradient(160deg, var(--surface-2), var(--surface));
+        border: 1px solid rgba(224, 33, 138, 0.5); border-radius: 24px;
+        padding: 40px;
+      }
+      .lancamento-card .book-cover img {
+        width: 100%; height: auto; border-radius: 12px;
+        box-shadow: 0 22px 52px rgba(0, 0, 0, 0.55);
+      }
+      .lancamento-card .book-info h3 { font-size: clamp(2.1rem, 4.6vw, 2.9rem); }
       .enquete-form { max-width: 640px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; }
       .enquete-form iframe { width: 100%; height: 640px; border: 0; display: block; border-radius: 10px; background: #fff; }
 
@@ -324,7 +354,9 @@
         .steps, .perks, .authors { grid-template-columns: 1fr; }
         .plano-grid { grid-template-columns: 1fr; gap: 30px; }
         .book-card { grid-template-columns: 1fr; gap: 28px; padding: 28px 22px; }
+        .lancamento-card { grid-template-columns: 1fr; gap: 28px; padding: 28px 22px; }
         .book-cover { max-width: 300px; margin: 0 auto; width: 100%; }
+        .lancamento-card .book-cover { max-width: 340px; }
         .foot-grid { grid-template-columns: 1fr; }
         .hero-inner { padding: 60px 0 72px; }
         .hero-shade { background: linear-gradient(0deg, var(--bg) 4%, rgba(13,4,25,0.82) 46%, rgba(13,4,25,0.55) 100%); }
@@ -562,12 +594,43 @@
         </div>
       </section>
 
+      <!-- REGRA DE ROTAÇÃO — LANÇAMENTO DA SEMANA: esta seção apresenta UM livro por vez. Quando um livro novo entra como Lançamento da Semana, o livro que estava aqui sai da seção e vai para a Biblioteca como card normal, na ordem alfabética por título. O livro do lançamento NÃO fica duplicado na Biblioteca enquanto é o lançamento. -->
+      <!-- LANÇAMENTO DA SEMANA -->
+      <section class="lancamento-sec" id="lancamento">
+        <div class="wrap">
+          <div class="lancamento-head">
+            <h2>Lançamento da Semana</h2>
+            <span class="novo-badge">Novo</span>
+          </div>
+          <article class="lancamento-card">
+            <div class="book-cover">
+              <img src="assets/capa-o-jogo-da-pegacao.jpg" alt="Capa do romance O Jogo da Pegação, de Theo Lemos: homens sem camisa dançando numa boate lotada, com bandeiras PRIDE e globo espelhado" />
+            </div>
+            <div class="book-info">
+              <span class="incluso-badge">Incluso na assinatura</span>
+              <h3>O Jogo da Pegação</h3>
+              <p class="book-author">de Theo Lemos</p>
+              <p class="book-lema">&ldquo;Quem pega por esporte, um dia é pego.&rdquo;</p>
+              <p class="book-synopsis">Diego, DJ e promotor de festas no Rio Vermelho, tem um jogo: pegar homens por esporte, marcar ponto num placar no bar do melhor amigo e nunca, nunca se apegar. Salvador é o tabuleiro dele — as boates, o dark room, a praia do Porto da Barra de madrugada. Mas aí aparece André, um arquiteto de São Paulo que não cai no jogo. Entre uma suruba, uma aposta final e um rival que quer tomar o trono dele, Diego descobre que quem pega por esporte, um dia é pego.</p>
+              <div class="readera-note readera-note--short">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+                <span>No tablet e no celular, leia pelo <strong>ReadEra (grátis)</strong> na Play Store.</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <!-- BIBLIOTECA -->
       <section id="biblioteca">
         <div class="wrap">
           <div class="sec-head">
             <h2>Biblioteca</h2>
             <p>Os romances do clube, disponíveis para os assinantes. E a coleção não para de crescer.</p>
+          </div>
+          <div class="readera-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+            <span>Para ler no tablet e no celular, baixe o aplicativo ReadEra (grátis) na Play Store e abra o e-book por ele.</span>
           </div>
           <article class="book-card">
             <div class="book-cover">
@@ -689,6 +752,18 @@
           </article>
           <article class="book-card">
             <div class="book-cover">
+              <img src="assets/capa-nosso-segredo.jpg" alt="Capa do romance Nosso Segredo, de Milo Andrade: três homens sem camisa abraçados numa praia ao pôr do sol" />
+            </div>
+            <div class="book-info">
+              <span class="incluso-badge">Incluso na assinatura</span>
+              <h3>Nosso Segredo</h3>
+              <p class="book-author">de Milo Andrade</p>
+              <p class="book-lema">&ldquo;Três homens. Um amor escondido. Uma verdade impossível de silenciar.&rdquo;</p>
+              <p class="book-synopsis">Victor, 38, empresário influente, e Daniel, 34, advogado bem-sucedido, estão juntos há quatro anos — até conhecerem Nicolas, 28, modelo fotográfico determinado a viver sem esconder os sentimentos, e a atração virar uma conexão intensa entre os três. Longe dos olhares da sociedade, constroem um universo particular onde podem amar livremente. Mas quando uma fotografia dos três ameaça tornar público o relacionamento, precisam decidir se arriscam tudo para viver o amor que escolheram.</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <div class="book-cover">
               <img src="assets/capa-o-amor-que-eu-escondia.jpg" alt="Capa do romance O Amor que Eu Escondia, de Luca Vasconcelos: dois jovens sem camisa na praia ao pôr do sol, um beijando a testa do outro, com dunas e banhistas ao fundo" />
             </div>
             <div class="book-info">
@@ -782,7 +857,7 @@
               <p class="book-synopsis">Eduardo e Rafael são um casal há cinco anos, mas a rotina esfriou o desejo. De férias numa casa de praia, conhecem Matheus, personal trainer de 28 anos — e a química entre os três é imediata. O que começa como uma experiência sem promessas vira uma paixão compartilhada, e os três precisam descobrir se um amor a três cabe na vida de todos.</p>
             </div>
           </article>
-          <p class="biblio-note">A biblioteca está crescendo: <strong>os romances estão em produção</strong> e novos títulos entram toda semana. O que você vê aqui é só o começo — vai ter muito mais do que estes 18 livros.</p>
+          <p class="biblio-note">A biblioteca está crescendo: <strong>os romances estão em produção</strong> e novos títulos entram toda semana. O que você vê aqui é só o começo — vai ter muito mais do que estes 19 livros.</p>
         </div>
       </section>
 
