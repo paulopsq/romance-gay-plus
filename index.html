@@ -123,6 +123,11 @@
       .btn:hover { background: var(--magenta-bright); }
       .btn:active { transform: scale(0.98); }
       .btn-small { padding: 9px 20px; font-size: 0.95rem; min-height: 2.75rem; }
+      .btn-ghost {
+        background: transparent; color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+      }
+      .btn-ghost:hover { background: rgba(255, 255, 255, 0.1); }
       .topbar .btn { margin-left: 6px; }
 
       /* ---------- Hero ---------- */
@@ -339,6 +344,7 @@
         .brand { font-size: 1.18rem; }
         .topbar .btn { margin-left: 0; }
         .topbar .btn-small { padding: 8px 16px; font-size: 0.92rem; }
+        .topbar .topbar-criar { display: none; }
         .stats-row { grid-template-columns: repeat(2, 1fr); }
         .stat:nth-child(3) { border-left: 0; }
         .stat { border-top: 1px solid var(--line); }
@@ -378,6 +384,7 @@
           <a href="#biblioteca">Biblioteca</a>
           <a href="#faq">FAQ</a>
         </nav>
+        <a class="btn btn-ghost btn-small topbar-criar" href="https://mpago.la/2sb6sEB" target="_blank" rel="noopener">Criar conta</a>
         <a class="btn btn-small" href="https://mpago.la/2sb6sEB" target="_blank" rel="noopener">Assinar</a>
         <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu de navegação">
           <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -385,6 +392,7 @@
         </button>
       </div>
       <nav class="mobile-menu" id="mobile-menu" aria-label="Seções do site">
+        <a href="https://mpago.la/2sb6sEB" target="_blank" rel="noopener">Criar conta</a>
         <a href="#como-funciona">Como funciona</a>
         <a href="#o-que-voce-recebe">O que você recebe</a>
         <a href="#plano">Plano</a>
@@ -577,7 +585,7 @@
                 </li>
               </ul>
               <a class="btn" href="https://mpago.la/2sb6sEB" target="_blank" rel="noopener">Assinar por R$ 9,90/mês</a>
-              <p class="pay-note">Assinaturas abertas — cancele quando quiser.</p>
+              <p class="pay-note">Assinaturas abertas — cancele quando quiser. Depois de pagar, crie sua conta na área de membros com o mesmo e-mail usado no pagamento.</p>
             </div>
           </div>
         </div>
