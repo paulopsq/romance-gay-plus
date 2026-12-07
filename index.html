@@ -226,13 +226,7 @@
       .plano-card li strong { color: #fff; }
       .plano-card .btn { width: 100%; }
       .plano-card .pay-note { text-align: center; margin-top: 14px; }
-      .soon-msg {
-        display: none; margin-top: 16px; padding: 14px 16px; border-radius: 12px;
-        background: rgba(124, 58, 237, 0.18); border: 1px solid rgba(168, 85, 247, 0.5);
-        color: #fff; font-size: 0.98rem; text-align: center;
-      }
-      .soon-msg.show { display: block; }
-      .plano-copy h2 { font-size: clamp(1.9rem, 4.4vw, 2.6rem); margin: 0 0 14px; font-weight: 800; line-height: 1.08; letter-spacing: -0.015em; }
+.plano-copy h2 { font-size: clamp(1.9rem, 4.4vw, 2.6rem); margin: 0 0 14px; font-weight: 800; line-height: 1.08; letter-spacing: -0.015em; }
       .plano-copy p { color: var(--ink-soft); margin: 0 0 14px; font-size: 1.08rem; }
       .plano-copy p strong { color: #fff; }
 
@@ -387,7 +381,7 @@
           <a href="#enquete">Enquete</a>
           <a href="#faq">FAQ</a>
         </nav>
-        <a class="btn btn-small" href="#plano">Assinar</a>
+        <a class="btn btn-small" href="https://mpago.la/2sb6sEB" target="_blank" rel="noopener">Assinar</a>
         <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu de navegação">
           <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -414,10 +408,10 @@
             <span class="hero-kicker"><span class="badge18">18+</span> Clube de assinatura de romances</span>
             <h1>Romance Gay<span class="plus">+</span></h1>
             <p class="hero-tag">Histórias de amor entre homens, escritas para você — um romance novo por semana, direto no seu celular.</p>
-            <p class="hero-sub">Assine o clube e receba romances gays inéditos com curadoria de Theo Lemos. Sem anúncios. As assinaturas abrem em 12 de dezembro de 2026.</p>
+            <p class="hero-sub">Assine o clube e receba romances gays inéditos com curadoria de Theo Lemos. Sem anúncios. As assinaturas estão abertas.</p>
             <div class="hero-cta">
-              <a class="btn" href="#plano">Assinar por R$ 9,90/mês</a>
-              <p class="pay-note">As assinaturas abrem em <strong>12 de dezembro de 2026</strong> — por enquanto, explore a biblioteca.</p>
+              <a class="btn" href="https://mpago.la/2sb6sEB" target="_blank" rel="noopener">Assinar por R$ 9,90/mês</a>
+              <p class="pay-note">Assinaturas abertas — cancele quando quiser.</p>
             </div>
           </div>
         </div>
@@ -586,9 +580,8 @@
                   <span><strong>Cancele quando quiser</strong>, sem multa</span>
                 </li>
               </ul>
-              <button class="btn" type="button" id="btn-assinar">Assinar por R$ 9,90/mês</button>
-              <p class="pay-note">As assinaturas abrem em <strong>12 de dezembro de 2026</strong> — por enquanto, explore a biblioteca.</p>
-              <p class="soon-msg" id="soon-msg" role="status">As assinaturas abrem em 12 de dezembro de 2026! Por enquanto, o site é só para conhecer a biblioteca — volte no dia 12 para garantir a sua.</p>
+              <a class="btn" href="https://mpago.la/2sb6sEB" target="_blank" rel="noopener">Assinar por R$ 9,90/mês</a>
+              <p class="pay-note">Assinaturas abertas — cancele quando quiser.</p>
             </div>
           </div>
         </div>
@@ -912,7 +905,7 @@
             </details>
             <details class="faq">
               <summary>Como é feito o pagamento?</summary>
-              <p>O pagamento será feito pelo Mercado Pago. O link de assinatura recorrente entra no ar em 12 de dezembro de 2026, quando as assinaturas abrem.</p>
+              <p>O pagamento é feito pelo Mercado Pago. A assinatura é recorrente, de R$ 9,90/mês, e você cancela quando quiser.</p>
             </details>
             <details class="faq">
               <summary>Preciso ser maior de idade?</summary>
@@ -948,12 +941,6 @@
     </footer>
 
     <script>
-      document.getElementById('btn-assinar').addEventListener('click', function () {
-        var msg = document.getElementById('soon-msg');
-        msg.classList.add('show');
-        msg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      });
-
       (function () {
         var btn = document.getElementById('menu-btn');
         var menu = document.getElementById('mobile-menu');
