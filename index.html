@@ -296,6 +296,25 @@
       }
       .lancamento-card .book-info h3 { font-size: clamp(2.1rem, 4.6vw, 2.9rem); }
 
+      /* ---------- Trilogias ---------- */
+      .trilogias-sec { background: var(--bg-deep); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+      .trilogias-futuros { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+      .trilogia-mini {
+        display: grid; grid-template-columns: 160px 1fr; gap: 24px; align-items: center;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 28px;
+      }
+      .trilogia-mini .book-cover { position: relative; }
+      .trilogia-mini .book-cover img { filter: grayscale(60%) brightness(0.55); }
+      .em-breve-badge {
+        position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+        background: var(--magenta); color: #fff; font-weight: 800;
+        font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase;
+        padding: 8px 16px; border-radius: 999px; white-space: nowrap;
+      }
+      .trilogia-mini h3 { font-size: 1.5rem; line-height: 1.1; margin: 0; font-weight: 800; letter-spacing: -0.015em; }
+      .trilogia-mini .book-author { margin: 8px 0 0; color: var(--ink-mute); font-size: 1.05rem; font-weight: 600; }
+      .trilogia-quando { margin: 14px 0 0; color: var(--ink-soft); }
+
       /* ---------- Curador ---------- */
       .curador { display: flex; gap: 22px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
       .curador-avatar {
@@ -359,6 +378,8 @@
         .steps, .perks, .authors { grid-template-columns: 1fr; }
         .plano-grid { grid-template-columns: 1fr; gap: 30px; }
         .book-card { grid-template-columns: 1fr; gap: 28px; padding: 28px 22px; }
+        .trilogias-futuros { grid-template-columns: 1fr; }
+        .trilogia-mini { grid-template-columns: 1fr; gap: 20px; padding: 28px 22px; }
         .lancamento-card { grid-template-columns: 1fr; gap: 28px; padding: 28px 22px; }
         .book-cover { max-width: 300px; margin: 0 auto; width: 100%; }
         .lancamento-card .book-cover { max-width: 340px; }
@@ -395,6 +416,7 @@
           <a href="#plano">Plano</a>
           <a href="#categorias">Categorias</a>
           <a href="#biblioteca">Biblioteca</a>
+          <a href="#trilogias">Trilogias</a>
           <a href="#faq">FAQ</a>
         </nav>
         <a class="btn btn-ghost btn-small topbar-entrar" href="https://paulopsq.github.io/romance-gay-plus-membros/" target="_blank" rel="noopener">Já sou assinante</a>
@@ -411,6 +433,7 @@
         <a href="#plano">Plano</a>
         <a href="#categorias">Categorias</a>
         <a href="#biblioteca">Biblioteca</a>
+        <a href="#trilogias">Trilogias</a>
         <a href="#faq">FAQ</a>
       </nav>
     </header>
@@ -675,6 +698,52 @@
         </div>
       </section>
 
+      <!-- TRILOGIAS -->
+      <section class="trilogias-sec" id="trilogias">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Trilogias</h2>
+            <p>Histórias em três livros, para acompanhar do começo ao fim. A primeira trilogia do clube já começou.</p>
+          </div>
+          <article class="book-card">
+            <div class="book-cover">
+              <img src="assets/capa-o-reino-dos-tres-reis.jpg" alt="Capa do romance O Reino dos Três Reis, de Hugo Barros: três reis sem camisa e coroados, sentados juntos num trono de pedra, testas juntas" />
+            </div>
+            <div class="book-info">
+              <span class="incluso-badge">Incluso na assinatura</span>
+              <h3>O Reino dos Três Reis</h3>
+              <p class="book-author">de Hugo Barros</p>
+              <p class="book-lema">&ldquo;Três coroas. Três corações. Um amor capaz de destruir ou salvar o mundo.&rdquo;</p>
+              <p class="book-synopsis">Durante séculos, o continente de Eldrath permaneceu dividido entre três reinos rivais, separados por guerras, rivalidades e traições antigas. Quando uma força ancestral desperta e uma profecia esquecida vem à tona, os três reis — Erik, Magnus e Lorian — são obrigados a viver sob o mesmo teto de uma fortaleza encantada. Entre ciúmes, disputas de poder e desejos que nenhum deles esperava, nasce entre os três um amor que nenhum acordo político poderia prever. Mas enquanto a paixão cresce, assassinatos misteriosos, criaturas sobrenaturais e conspirações ameaçam destruir a aliança — e o maior perigo pode estar entre eles.</p>
+            </div>
+          </article>
+          <div class="trilogias-futuros">
+            <article class="trilogia-mini">
+              <div class="book-cover">
+                <img src="assets/capa-o-reino-dos-tres-reis.jpg" alt="Capa do romance O Reino dos Três Reis, de Hugo Barros: três reis sem camisa e coroados, sentados juntos num trono de pedra, testas juntas" />
+                <span class="em-breve-badge">Em breve</span>
+              </div>
+              <div class="book-info">
+                <h3>A Profecia Adulterada</h3>
+                <p class="book-author">de Hugo Barros</p>
+                <p class="trilogia-quando">Livro 2 da trilogia — final de janeiro</p>
+              </div>
+            </article>
+            <article class="trilogia-mini">
+              <div class="book-cover">
+                <img src="assets/capa-o-reino-dos-tres-reis.jpg" alt="Capa do romance O Reino dos Três Reis, de Hugo Barros: três reis sem camisa e coroados, sentados juntos num trono de pedra, testas juntas" />
+                <span class="em-breve-badge">Em breve</span>
+              </div>
+              <div class="book-info">
+                <h3>A Última Batalha</h3>
+                <p class="book-author">de Hugo Barros</p>
+                <p class="trilogia-quando">Livro 3 da trilogia — fevereiro</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <!-- BIBLIOTECA -->
       <section id="biblioteca">
         <div class="wrap">
@@ -904,6 +973,18 @@
           </article>
           <article class="book-card">
             <div class="book-cover">
+              <img src="assets/capa-o-reino-dos-tres-reis.jpg" alt="Capa do romance O Reino dos Três Reis, de Hugo Barros: três reis sem camisa e coroados, sentados juntos num trono de pedra, testas juntas" />
+            </div>
+            <div class="book-info">
+              <span class="incluso-badge">Incluso na assinatura</span>
+              <h3>O Reino dos Três Reis</h3>
+              <p class="book-author">de Hugo Barros</p>
+              <p class="book-lema">&ldquo;Três coroas. Três corações. Um amor capaz de destruir ou salvar o mundo.&rdquo;</p>
+              <p class="book-synopsis">Durante séculos, o continente de Eldrath permaneceu dividido entre três reinos rivais, separados por guerras, rivalidades e traições antigas. Quando uma força ancestral desperta e uma profecia esquecida vem à tona, os três reis — Erik, Magnus e Lorian — são obrigados a viver sob o mesmo teto de uma fortaleza encantada. Entre ciúmes, disputas de poder e desejos que nenhum deles esperava, nasce entre os três um amor que nenhum acordo político poderia prever. Mas enquanto a paixão cresce, assassinatos misteriosos, criaturas sobrenaturais e conspirações ameaçam destruir a aliança — e o maior perigo pode estar entre eles.</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <div class="book-cover">
               <img src="assets/capa-o-terceiro-de-nos-dois.jpg" alt="Capa do romance O Terceiro de Nós Dois, de Hugo Barros: três homens sem camisa sorrindo, abraçados, com a praia do Rio de Janeiro e o morro Dois Irmãos ao fundo ao pôr do sol" />
             </div>
             <div class="book-info">
@@ -1022,7 +1103,7 @@
               <p class="book-synopsis">Eduardo e Rafael são um casal há cinco anos, mas a rotina esfriou o desejo. De férias numa casa de praia, conhecem Matheus, personal trainer de 28 anos — e a química entre os três é imediata. O que começa como uma experiência sem promessas vira uma paixão compartilhada, e os três precisam descobrir se um amor a três cabe na vida de todos.</p>
             </div>
           </article>
-          <p class="biblio-note">A biblioteca está crescendo: <strong>os romances estão em produção</strong> e novos títulos entram toda semana. O que você vê aqui é só o começo — vai ter muito mais do que estes 28 livros.</p>
+          <p class="biblio-note">A biblioteca está crescendo: <strong>os romances estão em produção</strong> e novos títulos entram toda semana. O que você vê aqui é só o começo — vai ter muito mais do que estes 29 livros.</p>
         </div>
       </section>
 
