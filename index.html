@@ -163,6 +163,43 @@
       .stat b em { font-style: normal; color: var(--magenta-bright); }
       .stat span { color: var(--ink-mute); font-size: 0.95rem; }
 
+      /* ---------- Novidade: áudio ---------- */
+      .audio-sec { padding: 56px 0 0; }
+      .audio-card {
+        position: relative; overflow: hidden;
+        display: grid; grid-template-columns: auto 1fr auto; gap: 28px; align-items: center;
+        background: linear-gradient(135deg, rgba(224, 33, 138, 0.2), rgba(124, 58, 237, 0.22) 55%, rgba(242, 193, 78, 0.14));
+        border: 1px solid rgba(242, 193, 78, 0.55); border-radius: 24px;
+        padding: 34px 36px;
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
+      }
+      .audio-icon {
+        flex: none; width: 4.6rem; height: 4.6rem; border-radius: 50%;
+        background: rgba(13, 4, 25, 0.55); border: 1px solid rgba(242, 193, 78, 0.65);
+        display: flex; align-items: center; justify-content: center;
+      }
+      .audio-icon svg { width: 36px; height: 36px; stroke: #f2c14e; }
+      .audio-kicker {
+        display: inline-block; background: #f2c14e; color: #2a1602; font-weight: 800;
+        font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+        padding: 6px 14px; border-radius: 999px; margin-bottom: 12px;
+      }
+      .audio-copy h2 { font-size: clamp(1.9rem, 4.4vw, 2.6rem); line-height: 1.08; margin: 0; font-weight: 800; letter-spacing: -0.015em; }
+      .audio-copy p { color: var(--ink-soft); margin: 12px 0 0; font-size: 1.08rem; max-width: 62ch; }
+      .audio-copy p strong { color: #fff; }
+      .audio-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+      .audio-chip {
+        display: inline-block; background: rgba(13, 4, 25, 0.45);
+        border: 1px solid rgba(242, 193, 78, 0.5); color: #fff;
+        font-size: 0.92rem; font-weight: 600; padding: 6px 14px; border-radius: 999px;
+      }
+      .audio-badge {
+        display: inline-block; background: #f2c14e; color: #2a1602; font-weight: 800;
+        font-size: 0.85rem; letter-spacing: 0.04em;
+        padding: 7px 16px; border-radius: 999px; margin: 0 0 18px 8px;
+        vertical-align: top;
+      }
+
       /* ---------- Sections ---------- */
       section { padding: 76px 0; }
       .sec-head { max-width: 640px; margin-bottom: 40px; }
@@ -376,6 +413,11 @@
         .stat { border-top: 1px solid var(--line); }
         .stat:nth-child(-n+2) { border-top: 0; }
         .steps, .perks, .authors { grid-template-columns: 1fr; }
+        .audio-sec { padding-top: 40px; }
+        .audio-card { grid-template-columns: 1fr; gap: 20px; padding: 28px 22px; text-align: left; }
+        .audio-icon { width: 3.8rem; height: 3.8rem; }
+        .audio-icon svg { width: 30px; height: 30px; }
+        .audio-badge { margin-left: 0; }
         .plano-grid { grid-template-columns: 1fr; gap: 30px; }
         .book-card { grid-template-columns: 1fr; gap: 28px; padding: 28px 22px; }
         .trilogias-futuros { grid-template-columns: 1fr; }
@@ -470,6 +512,29 @@
           </div>
         </div>
       </div>
+
+      <!-- NOVIDADE: ÁUDIO -->
+      <section class="audio-sec" id="audio" aria-labelledby="audio-title">
+        <div class="wrap">
+          <div class="audio-card">
+            <div class="audio-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+            </div>
+            <div class="audio-copy">
+              <span class="audio-kicker">Novidade no clube</span>
+              <h2 id="audio-title">🎧 Agora você pode ouvir</h2>
+              <p>Os romances do Romance Gay+ ganharam <strong>áudio</strong>: na área de membros, você escolhe <strong>ler ou ouvir</strong>, capítulo a capítulo. Uma voz masculina romântica, suave e aconchegante — para deitar no sofá ou na cama, fechar os olhos e viajar dentro da história.</p>
+              <p><strong>Maré de Desejo</strong>, de Luca Vasconcelos, já está disponível para ouvir do começo ao fim. Outros livros ganham áudio em breve.</p>
+              <div class="audio-chips" aria-label="Como funciona o áudio">
+                <span class="audio-chip">Ler ou ouvir: você escolhe</span>
+                <span class="audio-chip">Capítulo a capítulo</span>
+                <span class="audio-chip">Voz romântica</span>
+              </div>
+            </div>
+            <a class="btn" href="#biblioteca">Ver na Biblioteca</a>
+          </div>
+        </div>
+      </section>
 
       <!-- COMO FUNCIONA -->
       <section id="como-funciona">
@@ -880,7 +945,7 @@
               <img src="assets/capa-mare-de-desejo.jpg" alt="Capa do romance Maré de Desejo, de Luca Vasconcelos: dois homens sem camisa rindo no mar ao pôr do sol, com kitesurfistas ao fundo em São Miguel do Gostoso" />
             </div>
             <div class="book-info">
-              <span class="incluso-badge">Incluso na assinatura</span>
+              <span class="incluso-badge">Incluso na assinatura</span><span class="audio-badge">🎧 Com áudio</span>
               <h3>Maré de Desejo</h3>
               <p class="book-author">de Luca Vasconcelos</p>
               <p class="book-lema">&ldquo;A maré trouxe o que faltava.&rdquo;</p>
