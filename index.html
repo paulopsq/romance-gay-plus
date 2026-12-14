@@ -320,6 +320,52 @@
       .readera-note strong { color: #fff; }
       .readera-note--short { margin: 20px 0 0; }
 
+      /* ---------- Exclusivos para assinantes ---------- */
+      .exclusivos-sec {
+        background: linear-gradient(160deg, rgba(224, 33, 138, 0.16), var(--bg-deep) 55%, rgba(124, 58, 237, 0.22));
+        border-top: 1px solid rgba(242, 193, 78, 0.55);
+        border-bottom: 1px solid rgba(242, 193, 78, 0.55);
+      }
+      .exclusivos-head { max-width: 680px; margin: 0 auto 40px; text-align: center; }
+      .exclusivos-kicker {
+        display: inline-block; background: #f2c14e; color: #2a1602; font-weight: 800;
+        font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+        padding: 6px 14px; border-radius: 999px; margin-bottom: 14px;
+      }
+      .exclusivos-head h2 { font-size: clamp(1.9rem, 4.4vw, 2.6rem); line-height: 1.08; margin: 0; font-weight: 800; letter-spacing: -0.015em; }
+      .exclusivos-head p { color: var(--ink-soft); margin: 12px 0 0; font-size: 1.08rem; }
+      .exclusivos-grid {
+        display: grid; grid-template-columns: repeat(2, minmax(0, 300px));
+        gap: 28px; justify-content: center;
+      }
+      .exclusivo-card {
+        background: linear-gradient(160deg, var(--surface-2), var(--surface));
+        border: 1px solid rgba(224, 33, 138, 0.55); border-radius: 24px;
+        padding: 24px 24px 28px; text-align: center;
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
+      }
+      .exclusivo-cover { position: relative; }
+      .exclusivo-cover img {
+        width: 100%; height: auto; border-radius: 10px;
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
+      }
+      .exclusivo-badge {
+        position: absolute; top: 16px; left: 50%; transform: translateX(-50%) rotate(-3deg);
+        background: var(--magenta); color: #fff; font-weight: 800;
+        font-size: 1rem; letter-spacing: 0.18em; text-transform: uppercase;
+        padding: 10px 22px; border-radius: 999px; white-space: nowrap;
+        border: 2px solid #f2c14e;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      }
+      .exclusivo-card h3 { font-size: 1.55rem; line-height: 1.12; margin: 20px 0 0; font-weight: 800; letter-spacing: -0.015em; }
+      .exclusivo-card .book-author { margin: 8px 0 0; }
+      .exclusivos-cta { margin-top: 36px; text-align: center; }
+      .exclusivos-cta .pay-note { margin-top: 16px; font-size: 1.02rem; }
+      @media (max-width: 640px) {
+        .exclusivos-grid { grid-template-columns: minmax(0, 320px); gap: 22px; }
+        .exclusivo-card { padding: 20px 20px 24px; }
+      }
+
       /* ---------- Lançamento da Semana ---------- */
       .lancamento-sec { background: var(--bg-deep); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
       .lancamento-head { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 36px; }
@@ -927,18 +973,6 @@
           </article>
           <article class="book-card">
             <div class="book-cover">
-              <img src="assets/capa-entre-dois-espelhos.jpg" alt="Capa do romance Entre Dois Espelhos, de Hugo Barros: três homens sem camisa abraçados numa praia ao pôr do sol, com uma rede de vôlei de praia ao fundo — os gêmeos de cabelos loiros cacheados ladeando um homem moreno e barbudo, um deles segurando uma bola de vôlei" />
-            </div>
-            <div class="book-info">
-              <span class="incluso-badge">Incluso na assinatura</span>
-              <h3>Entre Dois Espelhos</h3>
-              <p class="book-author">de Hugo Barros</p>
-              <p class="book-lema">&ldquo;Um amor que desafia todas as convenções.&rdquo;</p>
-              <p class="book-synopsis">Lucas e Leonardo Montenegro, gêmeos idênticos de 23 anos, compartilham a paixão pelo vôlei de praia, mas têm personalidades opostas. A vida deles muda quando conhecem Rafael Azevedo, empresário de 30 anos, recém-chegado a Florianópolis. Incapaz de escolher entre os dois, Rafael propõe um relacionamento consensual com cada um deles, preservando o vínculo exclusivamente fraternal entre os gêmeos.</p>
-            </div>
-          </article>
-          <article class="book-card">
-            <div class="book-cover">
               <img src="assets/capa-entre-o-vento-e-o-mar.jpg" alt="Capa do romance Entre o Vento e o Mar, de Dante Ribeiro: dois homens sem camisa abraçados numa praia ao pôr do sol, com turbinas eólicas ao fundo" />
             </div>
             <div class="book-info">
@@ -1095,18 +1129,6 @@
           </article>
           <article class="book-card">
             <div class="book-cover">
-              <img src="assets/capa-pecado-e-redencao.jpg" alt="Capa do romance Pecado e Redenção, de Luca Vasconcelos: o padre Gabriel e o arquiteto Rafael diante da igreja matriz ao entardecer" />
-            </div>
-            <div class="book-info">
-              <span class="incluso-badge">Incluso na assinatura</span>
-              <h3>Pecado e Redenção</h3>
-              <p class="book-author">de Luca Vasconcelos</p>
-              <p class="book-lema">&ldquo;Entre a fé que os ensinou a renunciar e o amor que os ensinou a viver.&rdquo;</p>
-              <p class="book-synopsis">Gabriel Montenegro, 32 anos, é padre numa pequena cidade histórica de Minas Gerais. Rafael Vasconcelos, 35, arquiteto contratado para restaurar a igreja matriz, é assumidamente gay e perdeu a fé. Entre a restauração, conversas na madrugada e encontros que ninguém pode ver, a atração entre os dois cresce — e Gabriel começa a se perguntar se a vocação que sempre o guiou foi mesmo uma escolha… ou um esconderijo. Até onde a fé aguenta quando o desejo bate à porta da igreja?</p>
-            </div>
-          </article>
-          <article class="book-card">
-            <div class="book-cover">
               <img src="assets/capa-quando-nossos-corpos-mentem.jpg" alt="Capa do romance Quando Nossos Corpos Mentem, de Dante Ribeiro: dois homens sem camisa se beijando num terraço à beira-mar ao pôr do sol" />
             </div>
             <div class="book-info">
@@ -1165,7 +1187,40 @@
               <p class="book-synopsis">Eduardo e Rafael são um casal há cinco anos, mas a rotina esfriou o desejo. De férias numa casa de praia, conhecem Matheus, personal trainer de 28 anos — e a química entre os três é imediata. O que começa como uma experiência sem promessas vira uma paixão compartilhada, e os três precisam descobrir se um amor a três cabe na vida de todos.</p>
             </div>
           </article>
-          <p class="biblio-note">A biblioteca está crescendo: <strong>os romances estão em produção</strong> e novos títulos entram toda semana. O que você vê aqui é só o começo — vai ter muito mais do que estes 28 livros.</p>
+          <p class="biblio-note">A biblioteca está crescendo: <strong>os romances estão em produção</strong> e novos títulos entram toda semana. O que você vê aqui é só o começo — vai ter muito mais do que estes 26 livros.</p>
+        </div>
+      </section>
+
+      <!-- EXCLUSIVOS PARA ASSINANTES -->
+      <section class="exclusivos-sec" id="exclusivos" aria-labelledby="exclusivos-title">
+        <div class="wrap">
+          <div class="exclusivos-head">
+            <span class="exclusivos-kicker">Só para quem assina</span>
+            <h2 id="exclusivos-title">Conteúdo exclusivo para assinantes</h2>
+            <p>Alguns romances você só encontra dentro do clube. Estes dois são exclusivos para assinantes — aqui fora, só a capa: para conhecer as histórias, é preciso assinar.</p>
+          </div>
+          <div class="exclusivos-grid">
+            <article class="exclusivo-card">
+              <div class="exclusivo-cover">
+                <img src="assets/capa-pecado-e-redencao.jpg" alt="Capa do romance Pecado e Redenção, de Luca Vasconcelos" />
+                <span class="exclusivo-badge">★ Exclusivo</span>
+              </div>
+              <h3>Pecado e Redenção</h3>
+              <p class="book-author">de Luca Vasconcelos</p>
+            </article>
+            <article class="exclusivo-card">
+              <div class="exclusivo-cover">
+                <img src="assets/capa-entre-dois-espelhos.jpg" alt="Capa do romance Entre Dois Espelhos, de Hugo Barros" />
+                <span class="exclusivo-badge">★ Exclusivo</span>
+              </div>
+              <h3>Entre Dois Espelhos</h3>
+              <p class="book-author">de Hugo Barros</p>
+            </article>
+          </div>
+          <div class="exclusivos-cta">
+            <a class="btn" href="https://www.instagram.com/romancegayplus/" target="_blank" rel="noopener">Seguir no Instagram</a>
+            <p class="pay-note">Assine a partir de <strong>18 de dezembro</strong> — R$ 9,90/mês, cancele quando quiser — e leia estes e todos os romances do clube.</p>
+          </div>
         </div>
       </section>
 
