@@ -1,0 +1,1466 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Romance Gay+ — o clube de assinatura de romances gays. Um romance novo por semana, por R$ 9,90/mês. Conteúdo adulto, exclusivo para maiores de 18 anos." />
+    <link rel="canonical" href="https://romancegayplus.com.br/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://romancegayplus.com.br/" />
+    <meta property="og:site_name" content="Romance Gay+" />
+    <meta property="og:title" content="Romance Gay+ — Clube de assinatura de romances" />
+    <meta property="og:description" content="Romance Gay+ — o clube de assinatura de romances gays. Um romance novo por semana, por R$ 9,90/mês. Conteúdo adulto, exclusivo para maiores de 18 anos." />
+    <meta property="og:image" content="https://romancegayplus.com.br/assets/hero.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Romance Gay+ — Clube de assinatura de romances" />
+    <meta name="twitter:description" content="Romance Gay+ — o clube de assinatura de romances gays. Um romance novo por semana, por R$ 9,90/mês." />
+    <meta name="twitter:image" content="https://romancegayplus.com.br/assets/hero.webp" />
+    <link rel="icon" href="data:," />
+    <title>Romance Gay+ — Clube de assinatura de romances</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #150826;
+        --bg-deep: #0d0419;
+        --surface: #22103d;
+        --surface-2: #2c1550;
+        --line: rgba(255, 255, 255, 0.12);
+        --ink: #ffffff;
+        --ink-soft: #d9cdea;
+        --ink-mute: #a793c4;
+        --purple: #7c3aed;
+        --purple-bright: #a855f7;
+        --magenta: #e0218a;
+        --magenta-bright: #f056a8;
+        --radius: 18px;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Outfit", system-ui, sans-serif;
+        font-size: 17px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3, .brand, .price-value {
+        font-family: "Bricolage Grotesque", "Outfit", system-ui, sans-serif;
+      }
+      img { max-width: 100%; display: block; }
+      a { color: var(--magenta-bright); }
+      button, [role="button"], summary { min-height: 2.75rem; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Top bar ---------- */
+      .topbar {
+        position: sticky; top: 0; z-index: 40;
+        background: rgba(13, 4, 25, 0.88);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar-inner {
+        display: flex; align-items: center; gap: 18px;
+        padding-top: 10px; padding-bottom: 10px;
+      }
+      .brand { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; white-space: nowrap; }
+      .brand .plus { color: var(--magenta); }
+      .badge18 {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-width: 2.4rem; height: 2.4rem; padding: 0 0.45rem;
+        border: 2px solid var(--magenta); border-radius: 9px;
+        color: #fff; background: rgba(224, 33, 138, 0.16);
+        font-weight: 800; font-size: 0.95rem; letter-spacing: 0.02em;
+        flex: none;
+      }
+      .topnav { display: flex; gap: 4px; margin-left: auto; }
+      .topnav a {
+        color: var(--ink-soft); text-decoration: none; font-weight: 500;
+        padding: 10px 12px; border-radius: 10px; font-size: 0.98rem;
+        display: inline-flex; align-items: center; min-height: 2.75rem;
+      }
+      .topnav a:hover { color: #fff; background: rgba(255,255,255,0.07); }
+
+      /* ---------- Menu hambúrguer (celular e tablet) ---------- */
+      .menu-btn {
+        display: none;
+        align-items: center; justify-content: center;
+        width: 2.75rem; height: 2.75rem; flex: none;
+        background: transparent; border: 1px solid var(--line); border-radius: 10px;
+        color: #fff; cursor: pointer; padding: 0;
+      }
+      .menu-btn:hover { background: rgba(255,255,255,0.07); }
+      .menu-btn svg { width: 24px; height: 24px; stroke: #fff; }
+      .menu-btn .icon-close { display: none; }
+      .menu-btn[aria-expanded="true"] .icon-open { display: none; }
+      .menu-btn[aria-expanded="true"] .icon-close { display: block; }
+      .mobile-menu {
+        display: none;
+        border-top: 1px solid var(--line);
+        padding: 10px 0 14px;
+      }
+      .mobile-menu.open { display: block; }
+      .mobile-menu a {
+        display: flex; align-items: center;
+        color: var(--ink-soft); text-decoration: none; font-weight: 600; font-size: 1.08rem;
+        padding: 13px 20px; min-height: 3rem;
+      }
+      .mobile-menu a:hover, .mobile-menu a:active { color: #fff; background: rgba(255,255,255,0.07); }
+      section[id], footer[id] { scroll-margin-top: 84px; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        background: var(--magenta); color: #fff; border: 0; cursor: pointer;
+        font-family: inherit; font-weight: 700; font-size: 1.02rem;
+        padding: 13px 26px; border-radius: 999px; text-decoration: none;
+        transition: background 0.18s ease, transform 0.18s ease;
+        min-height: 3rem;
+      }
+      .btn:hover { background: var(--magenta-bright); }
+      .btn:active { transform: scale(0.98); }
+      .btn-small { padding: 9px 20px; font-size: 0.95rem; min-height: 2.75rem; }
+      .btn-ghost {
+        background: transparent; color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+      }
+      .btn-ghost:hover { background: rgba(255, 255, 255, 0.1); }
+      .topbar .btn { margin-left: 6px; }
+
+      /* ---------- Hero ---------- */
+      .hero { position: relative; overflow: hidden; background: var(--bg-deep); }
+      .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+      .hero-shade {
+        position: absolute; inset: 0;
+        background:
+          linear-gradient(90deg, rgba(13,4,25,0.94) 0%, rgba(13,4,25,0.78) 42%, rgba(13,4,25,0.25) 78%, rgba(13,4,25,0.35) 100%),
+          linear-gradient(0deg, var(--bg) 0%, rgba(21,8,38,0) 34%);
+      }
+      .hero-inner { position: relative; padding: 84px 0 96px; max-width: 640px; }
+      .hero-kicker {
+        display: inline-flex; align-items: center; gap: 10px;
+        font-weight: 600; font-size: 0.92rem; letter-spacing: 0.14em; text-transform: uppercase;
+        color: var(--ink-soft);
+      }
+      .hero h1 { font-size: clamp(2.9rem, 7.5vw, 4.6rem); line-height: 0.98; margin: 18px 0 0; font-weight: 800; letter-spacing: -0.02em; }
+      .hero h1 .plus { color: var(--magenta); }
+      .hero-tag { font-size: clamp(1.25rem, 2.6vw, 1.6rem); line-height: 1.35; margin: 20px 0 0; color: #fff; font-weight: 500; max-width: 34ch; }
+      .hero-sub { margin: 14px 0 0; color: var(--ink-soft); max-width: 46ch; }
+      .hero-cta { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+      .handle-text { display: inline-flex; align-items: center; padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, 0.06); color: #fff; font-weight: 600; }
+      .pay-note { color: var(--ink-soft); font-size: 0.95rem; margin: 0; }
+      .pay-note strong { color: #fff; }
+      .launch-note {
+        display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 22px; max-width: 100%;
+        background: linear-gradient(135deg, rgba(224, 33, 138, 0.28), rgba(242, 193, 78, 0.2));
+        border: 1px solid rgba(242, 193, 78, 0.7); border-radius: 999px;
+        padding: 10px 18px; color: #fff; font-weight: 700;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+      }
+      .launch-note .launch-date { color: #f2c14e; white-space: nowrap; }
+
+      /* ---------- Stats strip ---------- */
+      .stats { border-bottom: 1px solid var(--line); background: var(--bg-deep); }
+      .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); }
+      .stat { padding: 26px 18px; text-align: center; border-left: 1px solid var(--line); }
+      .stat:first-child { border-left: 0; }
+      .stat b { display: block; font-family: "Bricolage Grotesque", sans-serif; font-size: clamp(1.5rem, 3.4vw, 2.1rem); font-weight: 800; color: #fff; }
+      .stat b em { font-style: normal; color: var(--magenta-bright); }
+      .stat span { color: var(--ink-mute); font-size: 0.95rem; }
+
+      /* ---------- Novidade: áudio ---------- */
+      .audio-sec { padding: 56px 0 0; }
+      .audio-card {
+        position: relative; overflow: hidden;
+        display: grid; grid-template-columns: auto 1fr auto; gap: 28px; align-items: center;
+        background: linear-gradient(135deg, rgba(224, 33, 138, 0.2), rgba(124, 58, 237, 0.22) 55%, rgba(242, 193, 78, 0.14));
+        border: 1px solid rgba(242, 193, 78, 0.55); border-radius: 24px;
+        padding: 34px 36px;
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
+      }
+      .audio-icon {
+        flex: none; width: 4.6rem; height: 4.6rem; border-radius: 50%;
+        background: rgba(13, 4, 25, 0.55); border: 1px solid rgba(242, 193, 78, 0.65);
+        display: flex; align-items: center; justify-content: center;
+      }
+      .audio-icon svg { width: 36px; height: 36px; stroke: #f2c14e; }
+      .audio-kicker {
+        display: inline-block; background: #f2c14e; color: #2a1602; font-weight: 800;
+        font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+        padding: 6px 14px; border-radius: 999px; margin-bottom: 12px;
+      }
+      .audio-copy h2 { font-size: clamp(1.9rem, 4.4vw, 2.6rem); line-height: 1.08; margin: 0; font-weight: 800; letter-spacing: -0.015em; }
+      .audio-copy p { color: var(--ink-soft); margin: 12px 0 0; font-size: 1.08rem; max-width: 62ch; }
+      .audio-copy p strong { color: #fff; }
+      .audio-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+      .audio-chip {
+        display: inline-block; background: rgba(13, 4, 25, 0.45);
+        border: 1px solid rgba(242, 193, 78, 0.5); color: #fff;
+        font-size: 0.92rem; font-weight: 600; padding: 6px 14px; border-radius: 999px;
+      }
+      .audio-badge {
+        display: inline-block; background: #f2c14e; color: #2a1602; font-weight: 800;
+        font-size: 0.85rem; letter-spacing: 0.04em;
+        padding: 7px 16px; border-radius: 999px; margin: 0 0 18px 8px;
+        vertical-align: top;
+      }
+
+      /* ---------- Sections ---------- */
+      section { padding: 76px 0; }
+      .sec-head { max-width: 640px; margin-bottom: 40px; }
+      .sec-head h2 { font-size: clamp(1.9rem, 4.4vw, 2.6rem); line-height: 1.08; margin: 0; font-weight: 800; letter-spacing: -0.015em; }
+      .sec-head p { color: var(--ink-soft); margin: 12px 0 0; font-size: 1.08rem; }
+
+      .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+      .step {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 28px 24px;
+      }
+      .step-num {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 2.6rem; height: 2.6rem; border-radius: 50%;
+        background: var(--purple); color: #fff; font-weight: 800; font-size: 1.15rem;
+        font-family: "Bricolage Grotesque", sans-serif;
+      }
+      .step h3 { margin: 16px 0 8px; font-size: 1.3rem; font-weight: 700; }
+      .step p { margin: 0; color: var(--ink-soft); }
+
+      .perks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+      .perk {
+        display: flex; gap: 18px; align-items: flex-start;
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 26px 24px;
+      }
+      .perk-icon {
+        flex: none; width: 3rem; height: 3rem; border-radius: 12px;
+        background: rgba(224, 33, 138, 0.15); border: 1px solid rgba(224, 33, 138, 0.4);
+        display: flex; align-items: center; justify-content: center;
+      }
+      .perk-icon svg { width: 24px; height: 24px; stroke: var(--magenta-bright); }
+      .perk h3 { margin: 2px 0 6px; font-size: 1.22rem; font-weight: 700; }
+      .perk p { margin: 0; color: var(--ink-soft); }
+
+      /* ---------- Autores ---------- */
+      .authors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+      .author {
+        display: flex; gap: 16px; align-items: flex-start;
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 24px 22px;
+      }
+      .author-avatar {
+        flex: none; width: 3.2rem; height: 3.2rem; border-radius: 50%;
+        background: var(--purple); color: #fff;
+        display: flex; align-items: center; justify-content: center;
+        font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 1.1rem;
+      }
+      .author h3 { margin: 2px 0 5px; font-size: 1.22rem; font-weight: 700; }
+      .author p { margin: 0; color: var(--ink-soft); }
+
+      /* ---------- Categorias ---------- */
+      .cat-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+      .cat-chip { display: inline-block; background: rgba(224, 33, 138, 0.15); border: 1px solid rgba(224, 33, 138, 0.4); color: #fff; font-size: 0.88rem; font-weight: 600; padding: 5px 12px; border-radius: 999px; }
+
+      /* ---------- Plano ---------- */
+      .plano-sec { background: var(--bg-deep); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+      .plano-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: center; }
+      .plano-card {
+        background: linear-gradient(160deg, var(--surface-2), var(--surface));
+        border: 1px solid rgba(168, 85, 247, 0.45); border-radius: 24px;
+        padding: 36px 32px;
+      }
+      .plano-card .plano-name { font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.9rem; color: var(--ink-soft); margin: 0; }
+      .price-line { display: flex; align-items: baseline; gap: 8px; margin: 14px 0 4px; }
+      .price-value { font-size: clamp(3rem, 6vw, 4rem); font-weight: 800; line-height: 1; }
+      .price-per { color: var(--ink-soft); font-size: 1.15rem; font-weight: 600; }
+      .plano-card ul { list-style: none; margin: 22px 0 26px; padding: 0; display: grid; gap: 12px; }
+      .plano-card li { display: flex; gap: 10px; align-items: flex-start; color: var(--ink-soft); }
+      .plano-card li svg { flex: none; width: 20px; height: 20px; margin-top: 3px; stroke: var(--magenta-bright); }
+      .plano-card li strong { color: #fff; }
+      .plano-card .btn { width: 100%; }
+      .plano-card .pay-note { text-align: center; margin-top: 14px; }
+.plano-copy h2 { font-size: clamp(1.9rem, 4.4vw, 2.6rem); margin: 0 0 14px; font-weight: 800; line-height: 1.08; letter-spacing: -0.015em; }
+      .plano-copy p { color: var(--ink-soft); margin: 0 0 14px; font-size: 1.08rem; }
+      .plano-copy p strong { color: #fff; }
+
+      /* ---------- Biblioteca ---------- */
+      .book-card {
+        display: grid; grid-template-columns: 300px 1fr; gap: 40px; align-items: center;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+        padding: 36px;
+      }
+      .book-card + .book-card { margin-top: 24px; }
+      .book-cover img {
+        width: 100%; height: auto; border-radius: 10px;
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
+      }
+      .incluso-badge {
+        display: inline-block; background: var(--magenta); color: #fff; font-weight: 700;
+        font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase;
+        padding: 7px 16px; border-radius: 999px; margin-bottom: 18px;
+      }
+      .book-info h3 { font-size: clamp(1.9rem, 4vw, 2.5rem); line-height: 1.05; margin: 0; font-weight: 800; letter-spacing: -0.015em; }
+      .book-author { margin: 8px 0 0; color: var(--ink-mute); font-size: 1.05rem; font-weight: 600; }
+      .book-lema {
+        margin: 18px 0 0; font-size: 1.25rem; line-height: 1.4; font-style: italic;
+        color: #fff; max-width: 38ch;
+      }
+      .book-synopsis { margin: 16px 0 0; color: var(--ink-soft); max-width: 56ch; }
+      .biblio-note { margin: 26px 0 0; text-align: center; color: var(--ink-mute); font-size: 1.02rem; }
+      .biblio-note strong { color: var(--ink-soft); }
+      .readera-note {
+        display: flex; gap: 14px; align-items: flex-start;
+        background: rgba(124, 58, 237, 0.14); border: 1px solid rgba(168, 85, 247, 0.45);
+        border-radius: 14px; padding: 16px 18px; margin: 0 0 28px;
+        color: var(--ink-soft); font-size: 1rem; line-height: 1.5;
+      }
+      .readera-note svg { flex: none; width: 24px; height: 24px; stroke: var(--magenta-bright); margin-top: 2px; }
+      .readera-note strong { color: #fff; }
+      .readera-note--short { margin: 20px 0 0; }
+
+      /* ---------- Exclusivos para assinantes ---------- */
+      .exclusivos-sec {
+        background: linear-gradient(160deg, rgba(224, 33, 138, 0.16), var(--bg-deep) 55%, rgba(124, 58, 237, 0.22));
+        border-top: 1px solid rgba(242, 193, 78, 0.55);
+        border-bottom: 1px solid rgba(242, 193, 78, 0.55);
+      }
+      .exclusivos-head { max-width: 680px; margin: 0 auto; text-align: center; }
+      .exclusivos-kicker {
+        display: inline-block; background: #f2c14e; color: #2a1602; font-weight: 800;
+        font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+        padding: 6px 14px; border-radius: 999px; margin-bottom: 14px;
+      }
+      .exclusivos-head h2 { font-size: clamp(1.9rem, 4.4vw, 2.6rem); line-height: 1.08; margin: 0; font-weight: 800; letter-spacing: -0.015em; }
+      .exclusivos-head p { color: var(--ink-soft); margin: 12px 0 0; font-size: 1.08rem; }
+      .exclusivos-cta { margin-top: 28px; text-align: center; }
+      .exclusivos-cta .pay-note { margin-top: 16px; font-size: 1.02rem; }
+      /* ---------- Lançamento da Semana ---------- */
+      .lancamento-sec { background: var(--bg-deep); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+      .lancamento-head { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 36px; }
+      .lancamento-head h2 { font-size: clamp(1.9rem, 4.4vw, 2.6rem); line-height: 1.08; margin: 0; font-weight: 800; letter-spacing: -0.015em; }
+      .novo-badge {
+        display: inline-block; background: var(--purple-bright); color: #fff; font-weight: 800;
+        font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase;
+        padding: 7px 14px; border-radius: 999px;
+      }
+      .lancamento-card {
+        display: grid; grid-template-columns: 360px 1fr; gap: 44px; align-items: center;
+        background: linear-gradient(160deg, var(--surface-2), var(--surface));
+        border: 1px solid rgba(224, 33, 138, 0.5); border-radius: 24px;
+        padding: 40px;
+      }
+      .lancamento-card .book-cover img {
+        width: 100%; height: auto; border-radius: 12px;
+        box-shadow: 0 22px 52px rgba(0, 0, 0, 0.55);
+      }
+      .lancamento-card .book-info h3 { font-size: clamp(2.1rem, 4.6vw, 2.9rem); }
+
+      /* ---------- Trilogias ---------- */
+      .trilogias-sec { background: var(--bg-deep); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+      .trilogias-futuros { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+      .trilogia-mini {
+        display: grid; grid-template-columns: 160px 1fr; gap: 24px; align-items: center;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 28px;
+      }
+      .trilogia-mini .book-cover { position: relative; }
+      .trilogia-mini .book-cover img { filter: grayscale(60%) brightness(0.55); }
+      .em-breve-badge {
+        position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+        background: var(--magenta); color: #fff; font-weight: 800;
+        font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase;
+        padding: 8px 16px; border-radius: 999px; white-space: nowrap;
+      }
+      .trilogia-mini h3 { font-size: 1.5rem; line-height: 1.1; margin: 0; font-weight: 800; letter-spacing: -0.015em; }
+      .trilogia-mini .book-author { margin: 8px 0 0; color: var(--ink-mute); font-size: 1.05rem; font-weight: 600; }
+      .trilogia-quando { margin: 14px 0 0; color: var(--ink-soft); }
+
+      /* ---------- Curador ---------- */
+      .curador { display: flex; gap: 22px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+      .curador-avatar {
+        flex: none; width: 4.4rem; height: 4.4rem; border-radius: 50%;
+        background: var(--purple); color: #fff;
+        display: flex; align-items: center; justify-content: center;
+        font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 1.5rem;
+      }
+      .curador h3 { margin: 0 0 6px; font-size: 1.3rem; font-weight: 700; }
+      .curador p { margin: 0; color: var(--ink-soft); }
+
+      /* ---------- FAQ ---------- */
+      .faq-list { display: grid; gap: 12px; max-width: 820px; }
+      details.faq {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        padding: 4px 22px;
+      }
+      details.faq summary {
+        cursor: pointer; font-weight: 600; font-size: 1.08rem; color: #fff;
+        padding: 14px 0; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 14px;
+      }
+      details.faq summary::-webkit-details-marker { display: none; }
+      details.faq summary::after { content: "+"; font-size: 1.5rem; color: var(--magenta-bright); font-weight: 400; line-height: 1; }
+      details.faq[open ] summary::after { content: "–"; }
+      details.faq p { margin: 0 0 18px; color: var(--ink-soft); }
+
+      /* ---------- Footer ---------- */
+      footer { background: var(--bg-deep); border-top: 1px solid var(--line); padding: 56px 0 40px; }
+      .age-warning {
+        display: flex; gap: 18px; align-items: flex-start;
+        border: 1px solid rgba(224, 33, 138, 0.5); background: rgba(224, 33, 138, 0.08);
+        border-radius: 16px; padding: 22px; margin-bottom: 40px;
+      }
+      .age-warning .badge18 { width: 3rem; height: 3rem; font-size: 1.1rem; border-radius: 11px; }
+      .age-warning p { margin: 0; color: var(--ink-soft); }
+      .age-warning p strong { color: #fff; }
+      .foot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+      .foot-grid h3 { margin: 0 0 10px; font-size: 1.05rem; font-weight: 700; color: #fff; }
+      .foot-grid p { margin: 0; color: var(--ink-mute); font-size: 0.97rem; }
+      .foot-bottom {
+        margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--line);
+        display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; justify-content: space-between;
+        color: var(--ink-mute); font-size: 0.93rem;
+      }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 860px) {
+        .topnav { display: none; }
+        .menu-btn { display: inline-flex; }
+        .topbar-inner { gap: 8px; }
+        .brand { font-size: 0.95rem; }
+        .topbar .btn { margin-left: 0; }
+        .topbar .btn-small { padding: 7px 10px; font-size: 0.8rem; white-space: normal; line-height: 1.2; text-align: center; }
+        .topbar .topbar-entrar { margin-left: auto; }
+        .menu-btn { width: 2.5rem; height: 2.5rem; }
+        .topbar .topbar-inner { padding-left: 12px; padding-right: 12px; }
+        .stats-row { grid-template-columns: repeat(2, 1fr); }
+        .stat:nth-child(3) { border-left: 0; }
+        .stat { border-top: 1px solid var(--line); }
+        .stat:nth-child(-n+2) { border-top: 0; }
+        .steps, .perks, .authors { grid-template-columns: 1fr; }
+        .audio-sec { padding-top: 40px; }
+        .audio-card { grid-template-columns: 1fr; gap: 20px; padding: 28px 22px; text-align: left; }
+        .audio-icon { width: 3.8rem; height: 3.8rem; }
+        .audio-icon svg { width: 30px; height: 30px; }
+        .audio-badge { margin-left: 0; }
+        .plano-grid { grid-template-columns: 1fr; gap: 30px; }
+        .book-card { grid-template-columns: 1fr; gap: 28px; padding: 28px 22px; }
+        .trilogias-futuros { grid-template-columns: 1fr; }
+        .trilogia-mini { grid-template-columns: 1fr; gap: 20px; padding: 28px 22px; }
+        .lancamento-card { grid-template-columns: 1fr; gap: 28px; padding: 28px 22px; }
+        .book-cover { max-width: 300px; margin: 0 auto; width: 100%; }
+        .lancamento-card .book-cover { max-width: 340px; }
+        .foot-grid { grid-template-columns: 1fr; }
+        .hero-inner { padding: 60px 0 72px; }
+        .hero-shade { background: linear-gradient(0deg, var(--bg) 4%, rgba(13,4,25,0.82) 46%, rgba(13,4,25,0.55) 100%); }
+        section { padding: 56px 0; }
+        .curador { flex-direction: column; text-align: center; align-items: center; }
+        .age-warning { flex-direction: column; }
+      }
+      @media (max-width: 480px) {
+        .topbar .badge18 { display: none; }
+        .topbar-inner { gap: 6px; }
+        .brand { font-size: 0.85rem; }
+        .topbar .btn-small { padding: 7px 8px; font-size: 0.75rem; }
+        .menu-btn { width: 2.25rem; height: 2.25rem; }
+        .topbar .topbar-inner { padding-left: 10px; padding-right: 10px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .btn { transition: none; }
+      }
+      .ranking-cols{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+      .ranking-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+      .ranking-item{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1px solid rgba(212,175,55,.45);border-radius:14px}
+      .ranking-item img{width:44px;border-radius:6px}
+      .ranking-pos{font-weight:800;color:#d4af37;min-width:30px}
+      .ranking-body{display:flex;flex-direction:column}
+      .ranking-empty{opacity:.75}
+      .countdown-sec{text-align:center}
+      .countdown-clock{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:800;color:#d4af37;font-variant-numeric:tabular-nums}
+    
+      /* Quiz qual romance combina com você (17/12/2026) */
+      .quiz-card-box{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px}
+      .quiz-progress{color:var(--ink-mute);margin:0 0 4px}
+      .quiz-question{font-size:1.3rem;font-weight:800;margin:0 0 16px}
+      .quiz-options{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+      .quiz-option{background:var(--surface-2);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:1.02rem;font-weight:600;cursor:pointer;text-align:left}
+      .quiz-option:hover{border-color:var(--magenta)}
+      .quiz-results{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));margin-bottom:18px}
+      .quiz-result{display:flex;gap:16px;background:var(--surface-2);border:1px solid var(--line);border-radius:18px;padding:16px}
+      .quiz-result img{width:92px;border-radius:10px;flex:none;align-self:flex-start}
+      .quiz-result h3{margin:0 0 2px}
+      .quiz-rank{color:var(--magenta-bright);font-weight:800;margin:0 0 4px}
+      .quiz-result .book-author{margin:0}
+      .quiz-tagline{color:var(--ink-soft);margin:8px 0 0;font-style:italic}
+      .quiz-back{background:none;border:0;color:var(--magenta-bright);cursor:pointer;font-size:1rem;margin-top:14px;padding:0}
+
+      /* Trecho do dia (17/12/2026) */
+      .trecho-card{display:flex;gap:24px;align-items:center;background:var(--surface);border:1px solid rgba(212,175,55,.55);border-radius:24px;padding:28px}
+      .trecho-card img{width:130px;border-radius:14px;flex:none;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+      .trecho-kicker{color:#d4af37;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.82rem;margin:0 0 10px}
+      .trecho-quote{font-size:clamp(1.45rem,3.4vw,2.25rem);line-height:1.25;font-weight:800;font-style:italic;margin:0 0 16px}
+      .trecho-book{color:var(--ink-soft);margin:0 0 18px}
+      .trecho-date{color:var(--ink-mute);margin:14px 0 0;font-size:.95rem}
+      @media(max-width:640px){.trecho-card{flex-direction:column;text-align:center;padding:22px}.trecho-card img{width:110px}}
+    </style>
+  </head>
+  <body>
+
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="brand" href="#topo">Romance Gay<span class="plus">+</span></a>
+        <span class="badge18" title="Conteúdo exclusivo para maiores de 18 anos">18+</span>
+        <nav class="topnav" aria-label="Seções do site">
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#o-que-voce-recebe">O que você recebe</a>
+          <a href="#plano">Plano</a>
+          <a href="#categorias">Categorias</a>
+          <a href="#trecho-do-dia">Trecho do dia</a>
+          <a href="#trecho-do-dia">Trecho do dia</a>
+        <a href="#biblioteca">Biblioteca</a>
+          <a href="#quiz">Quiz</a>
+          <a href="#trilogias">Trilogias</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <a class="btn btn-ghost btn-small topbar-entrar" href="https://paulopsq.github.io/romance-gay-plus-membros/" target="_blank" rel="noopener">Já sou assinante</a>
+        <a class="btn btn-small" href="https://www.instagram.com/romancegayplus/" target="_blank" rel="noopener">Seguir no Instagram</a>
+        <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu de navegação">
+          <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <nav class="mobile-menu" id="mobile-menu" aria-label="Seções do site">
+        <a href="https://paulopsq.github.io/romance-gay-plus-membros/" target="_blank" rel="noopener">Já sou assinante</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#o-que-voce-recebe">O que você recebe</a>
+        <a href="#plano">Plano</a>
+        <a href="#categorias">Categorias</a>
+        <a href="#biblioteca">Biblioteca</a>
+          <a href="#quiz">Quiz</a>
+        <a href="#trilogias">Trilogias</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </header>
+
+    <main id="topo">
+
+      <!-- HERO -->
+      <div class="hero">
+        <img class="hero-img" src="assets/hero.webp" alt="Ilustração de dois homens lendo um romance juntos no sofá, em tons de roxo e magenta" />
+        <div class="hero-shade"></div>
+        <div class="wrap">
+          <div class="hero-inner">
+            <span class="hero-kicker"><span class="badge18">18+</span> Clube de assinatura de romances</span>
+            <h1>Romance Gay<span class="plus">+</span></h1>
+            <p class="hero-tag">Histórias de amor entre homens, escritas para você — um romance novo por semana, direto no seu celular.</p>
+            <p class="hero-sub">Receba romances gays inéditos com curadoria de Theo Lemos. Sem anúncios. Siga @romancegayplus no Instagram e não perca a abertura.</p>
+            <p class="launch-note">📅 As assinaturas começam <span class="launch-date">dia 18 de dezembro</span></p>
+            <div class="hero-cta">
+              <a class="btn" href="https://www.instagram.com/romancegayplus/" target="_blank" rel="noopener">Seguir no Instagram</a>
+              <span class="handle-text">@romancegayplus</span>
+              <p class="pay-note">Assinaturas a partir de <strong>18 de dezembro</strong> — R$ 9,90/mês, cancele quando quiser.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATS -->
+      <div class="stats">
+        <div class="wrap">
+          <div class="stats-row">
+            <div class="stat"><b>1 <em>novo</em></b><span>romance por semana</span></div>
+            <div class="stat"><b>4 <em>por mês</em></b><span>romances novos todo mês</span></div>
+            <div class="stat"><b>52 <em>por ano</em></b><span>histórias inéditas no ano</span></div>
+            <div class="stat"><b>R$ 9,90</b><span>por mês, cancele quando quiser</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NOVIDADE: ÁUDIO -->
+      <section class="audio-sec" id="audio" aria-labelledby="audio-title">
+        <div class="wrap">
+          <div class="audio-card">
+            <div class="audio-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+            </div>
+            <div class="audio-copy">
+              <span class="audio-kicker">Novidade no clube</span>
+              <h2 id="audio-title">🎧 Agora você pode ouvir</h2>
+              <p>Os romances do Romance Gay+ ganharam <strong>áudio</strong>: na área de membros, você escolhe <strong>ler ou ouvir</strong>, capítulo a capítulo. Uma voz masculina romântica, suave e aconchegante — para deitar no sofá ou na cama, fechar os olhos e viajar dentro da história.</p>
+              <p><strong>Todos os romances da biblioteca já têm áudio</strong> — incluindo o Lançamento da Semana. É só entrar na área de membros, escolher o livro e apertar o play: você lê ou ouve, do seu jeito.</p>
+              <div class="audio-chips" aria-label="Como funciona o áudio">
+                <span class="audio-chip">Ler ou ouvir: você escolhe</span>
+                <span class="audio-chip">Capítulo a capítulo</span>
+                <span class="audio-chip">Voz romântica</span>
+              </div>
+            </div>
+            <a class="btn" href="#biblioteca">Ver na Biblioteca</a>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- TRECHO DO DIA (17/12/2026): frase pública do romance do dia; sem capítulo e sem exclusivos -->
+      <section class="trecho-sec" id="trecho-do-dia">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>✨ Trecho do dia</h2>
+            <p>Todo dia, uma frase de um romance do clube para começar bem.</p>
+          </div>
+          <article class="trecho-card">
+            <img id="trecho-cover" src="assets/capa-amor-em-tempo-de-carnaval.jpg" alt="Capa do romance Amor em Tempo de Carnaval" loading="lazy">
+            <div>
+              <p class="trecho-kicker">Frase de hoje</p>
+              <blockquote class="trecho-quote" id="trecho-quote">&ldquo;No carnaval, tudo é permitido. Até se apaixonar.&rdquo;</blockquote>
+              <p class="trecho-book" id="trecho-book"><strong>Amor em Tempo de Carnaval</strong> · de Luca Vasconcelos</p>
+              <a class="btn" href="#biblioteca">Conhecer na Biblioteca</a>
+              <p class="trecho-date" id="trecho-date"></p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- COMO FUNCIONA -->
+      <section id="como-funciona">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Como funciona</h2>
+            <p>Simples como assinar um streaming — só que de livros. Em três passos você já está lendo.</p>
+          </div>
+          <div class="steps">
+            <article class="step">
+              <span class="step-num">1</span>
+              <h3>Assine o clube</h3>
+              <p>As assinaturas começam <strong>dia 18 de dezembro</strong>: faça a sua por R$ 9,90/mês. Sem taxa de adesão e sem fidelidade: cancele quando quiser. Depois do pagamento no Mercado Pago, a liberação do acesso leva de 15 a 20 minutos.</p>
+            </article>
+            <article class="step">
+              <span class="step-num">2</span>
+              <h3>Receba os romances</h3>
+              <p>Os romances ficam disponíveis na sua biblioteca do clube, prontos para ler no celular, no tablet ou no computador.</p>
+            </article>
+            <article class="step">
+              <span class="step-num">3</span>
+              <h3>Um romance novo por semana</h3>
+              <p>Toda semana, uma história inédita entra para a sua coleção. São 4 romances novos por mês, 52 por ano.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- O QUE VOCÊ RECEBE -->
+      <section id="o-que-voce-recebe" style="padding-top: 0;">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>O que você recebe</h2>
+            <p>Tudo o que a assinatura inclui, sem letras miúdas.</p>
+          </div>
+          <div class="perks">
+            <article class="perk">
+              <div class="perk-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </div>
+              <div>
+                <h3>4 romances novos por mês</h3>
+                <p>Um romance inédito por semana, escrito e selecionado para os assinantes do clube.</p>
+              </div>
+            </article>
+            <article class="perk">
+              <div class="perk-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              </div>
+              <div>
+                <h3>52 romances por ano</h3>
+                <p>Um calendário de lançamentos o ano inteiro: sua próxima história favorita está sempre a caminho.</p>
+              </div>
+            </article>
+            <article class="perk">
+              <div class="perk-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+              </div>
+              <div>
+                <h3>Leia onde quiser</h3>
+                <p>Leitura no celular, no tablet ou no computador — comece em um aparelho e continue no outro, no seu ritmo.</p>
+              </div>
+            </article>
+            <article class="perk">
+              <div class="perk-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+              </div>
+              <div>
+                <h3>Curadoria de Theo Lemos</h3>
+                <p>Romances escolhidos a dedo pelo autor e curador do clube, com o cuidado de quem vive essas histórias.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CATEGORIAS -->
+      <section id="categorias" style="padding-top: 0;">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Categorias</h2>
+            <p>Cada autor escreve nas suas categorias — encontre o seu estilo.</p>
+          </div>
+          <div class="authors">
+            <article class="author">
+              <div class="author-avatar" aria-hidden="true">TL</div>
+              <div>
+                <h3>Theo Lemos</h3>
+                <div class="cat-chips">
+                  <span class="cat-chip">Contemporâneo</span>
+                  <span class="cat-chip">Comédia romântica</span>
+                  <span class="cat-chip">Hot</span>
+                  <span class="cat-chip">Amores proibidos</span>
+                  <span class="cat-chip">Descoberta sexual</span>
+                  <span class="cat-chip">Homens maduros</span>
+                  <span class="cat-chip">Esportivo</span>
+                </div>
+              </div>
+            </article>
+            <article class="author">
+              <div class="author-avatar" aria-hidden="true">DR</div>
+              <div>
+                <h3>Dante Ribeiro</h3>
+                <div class="cat-chips">
+                  <span class="cat-chip">Contemporâneo</span>
+                  <span class="cat-chip">Drama romântico</span>
+                  <span class="cat-chip">Suspense romântico</span>
+                  <span class="cat-chip">Traição e segredos</span>
+                  <span class="cat-chip">Aventura</span>
+                  <span class="cat-chip">Superação</span>
+                  <span class="cat-chip">Dark romance</span>
+                  <span class="cat-chip">Militar</span>
+                </div>
+              </div>
+            </article>
+            <article class="author">
+              <div class="author-avatar" aria-hidden="true">HB</div>
+              <div>
+                <h3>Hugo Barros</h3>
+                <div class="cat-chips">
+                  <span class="cat-chip">Contemporâneo</span>
+                  <span class="cat-chip">Comédia romântica</span>
+                  <span class="cat-chip">Hot</span>
+                  <span class="cat-chip">Trisal e poliamor</span>
+                  <span class="cat-chip">Aventura</span>
+                  <span class="cat-chip">Fantasia</span>
+                </div>
+              </div>
+            </article>
+            <article class="author">
+              <div class="author-avatar" aria-hidden="true">LV</div>
+              <div>
+                <h3>Luca Vasconcelos</h3>
+                <div class="cat-chips">
+                  <span class="cat-chip">Contemporâneo</span>
+                  <span class="cat-chip">Comédia romântica</span>
+                  <span class="cat-chip">Drama romântico</span>
+                  <span class="cat-chip">Amores proibidos</span>
+                  <span class="cat-chip">Descoberta sexual</span>
+                  <span class="cat-chip">Superação</span>
+                  <span class="cat-chip">Universitário</span>
+                  <span class="cat-chip">Religioso</span>
+                </div>
+              </div>
+            </article>
+            <article class="author">
+              <div class="author-avatar" aria-hidden="true">MA</div>
+              <div>
+                <h3>Milo Andrade</h3>
+                <div class="cat-chips">
+                  <span class="cat-chip">Contemporâneo</span>
+                  <span class="cat-chip">Hot</span>
+                  <span class="cat-chip">Drama romântico</span>
+                  <span class="cat-chip">Amores proibidos</span>
+                  <span class="cat-chip">Traição e segredos</span>
+                  <span class="cat-chip">Trisal e poliamor</span>
+                  <span class="cat-chip">Superação</span>
+                  <span class="cat-chip">Histórico</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PLANO -->
+      <section class="plano-sec" id="plano">
+        <div class="wrap">
+          <div class="plano-grid">
+            <div class="plano-copy">
+              <h2>Um plano só. Sem complicação.</h2>
+              <p>Nada de pacotes confusos ou preços escondidos: o Romance Gay+ tem <strong>um único plano</strong>, com tudo incluído desde o primeiro dia.</p>
+              <p>A cobrança é mensal e você pode <strong>cancelar quando quiser</strong>, sem multa e sem burocracia. Simples assim.</p>
+            </div>
+            <div class="plano-card">
+              <p class="plano-name">Plano único</p>
+              <div class="price-line">
+                <span class="price-value">R$ 9,90</span>
+                <span class="price-per">/mês</span>
+              </div>
+              <ul>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+                  <span><strong>1 romance novo por semana</strong> — 4 por mês, 52 por ano</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+                  <span>Leitura no <strong>celular, tablet ou computador</strong></span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+                  <span><strong>Cancele quando quiser</strong>, sem multa</span>
+                </li>
+              </ul>
+              <a class="btn" href="https://www.instagram.com/romancegayplus/" target="_blank" rel="noopener">Seguir no Instagram</a>
+              <p class="pay-note">As assinaturas começam <strong>dia 18 de dezembro</strong> — R$ 9,90/mês, cancele quando quiser. Ao assinar, crie sua conta na área de membros com o mesmo e-mail usado no pagamento. A liberação do acesso leva de 15 a 20 minutos após o pagamento.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- REGRA DE ROTAÇÃO — LANÇAMENTO DA SEMANA: esta seção apresenta UM livro por vez. Quando um livro novo entra como Lançamento da Semana, o livro que estava aqui sai da seção e vai para a Biblioteca como card normal, na ordem alfabética por título. O livro do lançamento NÃO fica duplicado na Biblioteca enquanto é o lançamento. -->
+      <!-- LANÇAMENTO DA SEMANA -->
+      <section class="lancamento-sec" id="lancamento">
+        <div class="wrap">
+          <div class="lancamento-head">
+            <h2>Lançamento da Semana</h2>
+            <span class="novo-badge">Novo</span>
+          </div>
+          <article class="lancamento-card">
+            <div class="book-cover">
+              <img src="assets/capa-o-jogo-da-pegacao.jpg" alt="Capa do romance O Jogo da Pegação, de Theo Lemos: homens sem camisa dançando numa boate lotada, com bandeiras PRIDE e globo espelhado" />
+            </div>
+            <div class="book-info">
+              <span class="incluso-badge">Incluso na assinatura</span><span class="audio-badge">🎧 Com áudio</span>
+              <h3>O Jogo da Pegação</h3>
+              <p class="book-author">de Theo Lemos</p>
+              <p class="book-lema">&ldquo;Quem pega por esporte, um dia é pego.&rdquo;</p>
+              <p class="book-synopsis">Diego, DJ e promotor de festas no Rio Vermelho, tem um jogo: pegar homens por esporte, marcar ponto num placar no bar do melhor amigo e nunca, nunca se apegar. Salvador é o tabuleiro dele — as boates, o dark room, a praia do Porto da Barra de madrugada. Mas aí aparece André, um arquiteto de São Paulo que não cai no jogo, e um rival disposto a tomar o trono dele. Entre uma suruba e uma aposta final, num jogo em que ninguém se apega, o que acontece quando alguém se recusa a ser só mais um ponto...?</p>
+              <div class="readera-note readera-note--short">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+                <span>Leia ou ouça direto na <strong>área de membros</strong>, no celular, no tablet ou no computador — sem baixar nada.</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TRILOGIAS -->
+      <section class="trilogias-sec" id="trilogias">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Trilogias</h2>
+            <p>Histórias em três livros, para acompanhar do começo ao fim. A primeira trilogia do clube já começou.</p>
+          </div>
+          <article class="book-card">
+            <div class="book-cover">
+              <img src="assets/capa-o-reino-dos-tres-reis.jpg" alt="Capa do romance O Reino dos Três Reis, de Hugo Barros: três reis sem camisa e coroados, sentados juntos num trono de pedra, testas juntas" />
+            </div>
+            <div class="book-info">
+              <span class="incluso-badge">Incluso na assinatura</span><span class="audio-badge">🎧 Com áudio</span>
+              <h3>O Reino dos Três Reis</h3>
+              <p class="book-author">de Hugo Barros</p>
+              <p class="book-lema">&ldquo;Três coroas. Três corações. Um amor capaz de destruir ou salvar o mundo.&rdquo;</p>
+              <p class="book-synopsis">Durante séculos, o continente de Eldrath permaneceu dividido entre três reinos rivais, separados por guerras, rivalidades e traições antigas. Quando uma força ancestral desperta e uma profecia esquecida vem à tona, os três reis — Erik, Magnus e Lorian — são obrigados a viver sob o mesmo teto de uma fortaleza encantada. Entre ciúmes, disputas de poder e desejos que nenhum deles esperava, nasce entre os três um amor que nenhum acordo político poderia prever. Mas enquanto a paixão cresce, assassinatos misteriosos, criaturas sobrenaturais e conspirações ameaçam destruir a aliança — e o maior perigo pode estar entre eles.</p>
+            </div>
+          </article>
+          <div class="trilogias-futuros">
+            <article class="trilogia-mini">
+              <div class="book-cover">
+                <img src="assets/capa-o-reino-dos-tres-reis.jpg" alt="Capa do romance O Reino dos Três Reis, de Hugo Barros: três reis sem camisa e coroados, sentados juntos num trono de pedra, testas juntas" />
+                <span class="em-breve-badge">Em breve</span>
+              </div>
+              <div class="book-info">
+                <h3>A Profecia Adulterada</h3>
+                <p class="book-author">de Hugo Barros</p>
+                <p class="trilogia-quando">Livro 2 da trilogia — final de janeiro</p>
+              </div>
+            </article>
+            <article class="trilogia-mini">
+              <div class="book-cover">
+                <img src="assets/capa-o-reino-dos-tres-reis.jpg" alt="Capa do romance O Reino dos Três Reis, de Hugo Barros: três reis sem camisa e coroados, sentados juntos num trono de pedra, testas juntas" />
+                <span class="em-breve-badge">Em breve</span>
+              </div>
+              <div class="book-info">
+                <h3>A Última Batalha</h3>
+                <p class="book-author">de Hugo Barros</p>
+                <p class="trilogia-quando">Livro 3 da trilogia — fevereiro</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="countdown-sec" id="countdown" hidden>
+        <div class="wrap">
+          <div class="sec-head"><h2>⏳ Próximo lançamento</h2>
+          <p><strong id="countdown-title"></strong> <span id="countdown-author"></span> chega ao clube em:</p></div>
+          <p class="countdown-clock" id="countdown-clock"></p>
+          <p id="countdown-date"></p>
+        </div>
+      </section>
+
+            <!-- RANKING: MAIS LIDOS E OUVIDOS (item 6, 17/12/2026) -->
+      <section class="ranking-sec" id="ranking">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>🏆 Os mais lidos e ouvidos</h2>
+            <p>O que os assinantes do clube mais estão lendo e ouvindo agora.</p>
+          </div>
+          <div class="ranking-cols">
+            <div><h3>📖 Mais lidos</h3><ol class="ranking-list" id="ranking-read"><li class="ranking-empty">O ranking aparece assim que os assinantes começarem a ler.</li></ol></div>
+            <div><h3>🎧 Mais ouvidos</h3><ol class="ranking-list" id="ranking-listen"><li class="ranking-empty">O ranking aparece assim que os assinantes começarem a ouvir.</li></ol></div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- QUIZ: QUAL ROMANCE COMBINA COM VOCÊ (17/12/2026) -->
+      <section class="quiz-sec" id="quiz">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>💘 Qual romance combina com você?</h2>
+            <p>Responda 5 perguntinhas rápidas e descubra 3 romances do clube feitos para o seu momento.</p>
+          </div>
+          <div class="quiz-card-box"><div id="quiz-body"></div></div>
+        </div>
+      </section>
+
+      <!-- BIBLIOTECA -->
+      <section id="biblioteca">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Biblioteca</h2>
+            <p>Os romances do clube, disponíveis para os assinantes. E a coleção não para de crescer.</p>
+          </div>
+          <div class="readera-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+            <span>Você lê ou ouve direto na área de membros, no celular, no tablet ou no computador — sem baixar nada.</span>
+          </div>
+          <article class="book-card">
+            <div class="book-cover">
+              <img src="assets/capa-a-melhor-idade-para-amar.jpg" alt="Capa do romance A Melhor Idade para Amar, de Theo Lemos: três homens maduros sorrindo, abraçados, numa praia com dunas ao fundo" />
+            </div>
+            <div class="book-info">
+              <span class="incluso-badge">Incluso na assinatura</span><span class="audio-badge">🎧 Com áudio</span>
+              <h3>A Melhor Idade para Amar</h3>
+              <p class="book-author">de Theo Lemos</p>
+              <p class="book-lema">&ldquo;Eles passaram metade da vida procurando respostas. Agora, finalmente, encontraram motivos para amar.&rdquo;</p>
+              <p class="book-synopsis">Após 30 anos de casamento, Augusto se divorcia e viaja sozinho para São Miguel do Gostoso, onde conhece Marcelo na pousada — e descobre o amor quando menos esperava. Mas o retorno de Ricardo Teixeira, antigo amor de Marcelo, põe tudo em jogo.</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <div class="book-cover">
+              <img src="assets/capa-a-parte-de-mim-que-faltava.jpg" alt="Capa do romance A Parte de Mim que Faltava, de Theo Lemos: dois homens sem camisa rindo, abraçados, numa piscina" />
+            </div>
+            <div class="book-info">
+              <span class="incluso-badge">Incluso na assinatura</span><span class="audio-badge">🎧 Com áudio</span>
+              <h3>A Parte de Mim que Faltava</h3>
+              <p class="book-author">de Theo Lemos</p>
+              <p class="book-lema">&ldquo;Às vezes, é preciso abandonar a vida que imaginamos para descobrir quem realmente somos.&rdquo;</p>
+              <p class="book-synopsis">Aos 38 anos, Henrique Vasconcelos acredita conhecer perfeitamente a si mesmo. Engenheiro bem-sucedido, casado há doze anos e admirado pelos amigos, construiu uma vida aparentemente perfeita — mas carrega um vazio que nunca conseguiu explicar. Tudo muda quando, durante uma separação temporária da esposa, ele começa a frequentar uma academia e conhece Nicolas, fotógrafo de 29 anos, espontâneo, provocador e assumidamente gay. Um convite para passar um fim de semana numa casa de praia transforma definitivamente a relação entre os dois. Dividido entre o casamento, as expectativas familiares e uma paixão inesperada, Henrique precisará descobrir se está apenas vivendo uma experiência ou finalmente reconhecendo uma parte de si mesmo. Nicolas, por sua vez, não aceita ser o segredo de ninguém.</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <div class="book-cover">
+              <img src="assets/capa-a-sociedade-dos-desejos.jpg" alt="Capa do romance A Sociedade dos Desejos, de Milo Andrade: quatro homens sem camisa, sorrindo" />
+            </div>
+            <div class="book-info">
+              <span class="incluso-badge">Incluso na assinatura</span><span class="audio-badge">🎧 Com áudio</span>
+              <h3>A Sociedade dos Desejos</h3>
+              <p class="book-author">de Milo Andrade</p>
+              <p class="book-lema">&ldquo;Muitas alianças. Poucas verdades.&rdquo;</p>
+              <p class="book-synopsis">Nos Jardins, em São Paulo, o clube O Círculo recebe apenas convidados: homens que trocam alianças, segredos e desejos longe dos olhares do mundo. É lá que Heitor, Artur, Fernando e Cláudio se cruzam entre festas, acordos e paixões proibidas — um jogo em que cada aliança tem um preço e poucas verdades sobrevivem à noite.</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <div class="book-cover">
+              <img src="assets/capa-entre-quatro.jpg" alt="Capa do romance A Troca, de Milo Andrade: quatro homens sem camisa abraçados numa cachoeira em Bonito, Pernambuco, um beijando a bochecha do outro" />
+            </div>
+            <div class="book-info">
+              <span class="incluso-badge">Incluso na assinatura</span><span class="audio-badge">🎧 Com áudio</span>
+              <h3>A Troca</h3>
+              <p class="book-author">de Milo Andrade</p>
+              <p class="book-lema">&ldquo;Dois casamentos. Quatro homens. Uma troca de parceiros. Um segredo capaz de mudar tudo.&rdquo;</p>
+              <p class="book-synopsis">Após doze anos de casamento, Marcelo e Rafael percebem que a estabilidade já não basta para manter viva a paixão. Conhecem Henrique e Lucas, um casal aberto a novas experiências, e aceitam passar um fim de semana numa casa de campo em Bonito (PE), com um pacto de troca de parceiros e regras claras. Mas o coração desconhece as regras do desejo — e quando quatro homens se entregam a um fim de semana sem freios, quem garante que na segunda-feira cada um volta para a sua vida...?</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <div class="book-cover">
+              <img src="assets/capa-amor-em-tempo-de-carnaval.jpg" alt="Capa do romance Amor em Tempo de Carnaval, de Luca Vasconcelos: dois homens no alto de um carro alegórico dourado na Sapucaí à noite" />
+            </div>
+            <div class="book-info">
+              <span class="incluso-badge">Incluso na assinatura</span><span class="audio-badge">🎧 Com áudio</span>
+              <h3>Amor em Tempo de Carnaval</h3>
+              <p class="book-author">de Luca Vasconcelos</p>
+              <p class="book-lema">&ldquo;No carnaval, tudo é permitido. Até se apaixonar.&rdquo;</p>
+              <p class="book-synopsis">Caio, jornalista paulistano, chega ao Rio para viver o Carnaval pela primeira vez — e Enzo, dançarino baiano, veio só para a festa. Eles se encontram no meio de um bloco, se perdem na multidão, mas o destino insiste em colocá-los no mesmo caminho: na praia, na Lapa e, por fim, no alto de um carro alegórico na Sapucaí. Entre beijos e uma madrugada que muda tudo, os dois precisam decidir se um amor nascido no Carnaval sobrevive à Quarta-feira de Cinzas.</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <div class="book-cover">
+              <img src="assets/capa-o-ultimo-segredo-de-nos-dois.jpg" alt="Capa do romance Antes que o Passado Nos Alcance, de Dante Ribeiro: dois homens sem camisa se abraçando numa praia ao pôr do sol, um beijando o outro na bochecha, com falésias ao fundo" />
+            </div>
+            <div class="book-info">
+              <span class="incluso-badge">Incluso na assinatura</span><span class="audio-badge">🎧 Com áudio</span>
+              <h3>Antes que o Passado Nos Alcance</h3>
+              <p class="book-author">de Dante Ribeiro</p>
+              <p class="book-lema">&ldquo;Alguns amores sobrevivem ao tempo. Outros precisam sobreviver à verdade.&rdquo;</p>
+              <p class="book-synopsis">Aos 42 anos, Gabriel acreditava ter aprendido a viver sozinho — até conhecer Miguel, fotógrafo de 38 anos, em Pipa. A atração vira uma relação intensa, mas Miguel parece conhecer Gabriel bem demais para um desconhecido — e cada resposta dele abre uma pergunta nova. Entre o desejo e a desconfiança, Gabriel vai ter de descobrir quem é, de verdade, o homem ao seu lado… antes que o passado os alcance?</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <div class="book-cover">
+              <img src="assets/capa-colecionador-de-encontros.jpg" alt="Capa do romance Colecionador de Encontros, de Theo Lemos: Eduardo maduro, sem camisa, sentado à mesa à noite olhando para a câmera, com um diário aberto, polaroids de vários homens e as luzes de São Paulo ao fundo" />
+            </div>
+            <div class="book-info">
+              <span class="incluso-badge">Incluso na assinatura</span><span class="audio-badge">🎧 Com áudio</span>
+              <h3>Colecionador de Encontros</h3>
+              <p class="book-author">de Theo Lemos</p>
+              <p class="book-lema">&ldquo;Ele colecionava encontros. Até aprender a ficar.&rdquo;</p>
+              <p class="book-synopsis">Eduardo, 49 anos, colecionava encontros — balada, sauna, festas, viagens — mas não sabia como construir uma história de amor. Durante um ano, ele escreve um diário sobre suas experiências afetivas e sexuais. Ao revisitar cada encontro, começa a compreender suas escolhas, seus desejos e sua dificuldade de criar vínculos. Uma narrativa confessional sobre liberdade sexual, envelhecimento, prazer e autoconhecimento — e sobre aprender, enfim, a ficar.</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <div class="book-cover">
+              <img src="assets/capa-desejo-proibido.jpg" alt="Capa do romance Desejo Proibido, de Theo Lemos: dois homens sem camisa sorrindo um para o outro na academia do condomínio à noite, com os prédios ao fundo" />
+            </div>
+            <div class="book-info">
+              <span class="incluso-badge">Incluso na assinatura</span><span class="audio-badge">🎧 Com áudio</span>
+              <h3>Desejo Proibido</h3>
+              <p class="book-author">de Theo Lemos</p>
+              <p class="book-lema">&ldquo;No carnaval, tudo é permitido. Até se apaixonar.&rdquo;</p>
+              <p class="book-synopsis">Rodrigo, 38 anos, engenheiro civil casado e pai de dois filhos, tinha a vida que todos invejavam — até o novo vizinho, Thiago, 36, personal trainer, se mudar para o apartamento ao lado, num condomínio em Barreirinhas, no Maranhão. Entre treinos na academia, olhares na piscina e noites roubadas, os dois descobrem um desejo que não pede permissão. Com brigas, traição e a dor dos filhos no caminho, eles precisam decidir: viver a mentira ou lutar pelo amor que os une.</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <div class="book-cover">
+              <img src="assets/capa-do-odio-ao-desejo.jpg" alt="Capa do romance Do Ódio ao Desejo, de Luca Vasconcelos: dois homens sem camisa frente a frente" />
+            </div>
+            <div class="book-info">
+              <span class="incluso-badge">Incluso na assinatura</span><span class="audio-badge">🎧 Com áudio</span>
+              <h3>Do Ódio ao Desejo</h3>
+              <p class="book-author">de Luca Vasconcelos</p>
+              <p class="book-lema">&ldquo;Odiava ele de dia. Desejava ele de noite.&rdquo;</p>
+              <p class="book-synopsis">De dia, eles não se suportam: trocam farpas, disputam tudo e fazem questão de deixar claro o quanto se odeiam. Mas quando a noite cai, o ódio dá lugar a um desejo impossível de esconder — e cada encontro vira uma batalha entre o orgulho e a vontade de se entregar.</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <div class="book-cover">
+              <img src="assets/capa-entre-o-vento-e-o-mar.jpg" alt="Capa do romance Entre o Vento e o Mar, de Dante Ribeiro: dois homens sem camisa abraçados numa praia ao pôr do sol, com turbinas eólicas ao fundo" />
+            </div>
+            <div class="book-info">
+              <span class="incluso-badge">Incluso na assinatura</span><span class="audio-badge">🎧 Com áudio</span>
+              <h3>Entre o Vento e o Mar</h3>
+              <p class="book-author">de Dante Ribeiro</p>
+              <p class="book-lema">&ldquo;O vento traz. O mar leva.&rdquo;</p>
+              <p class="book-synopsis">Ethan, engenheiro americano de 38 anos, chega a Touros para trabalhar no parque eólico — e conhece Davi, dono de um bar na praia. Entre o vento das turbinas e o mar, os dois vivem um amor intenso e carnal — mas o prazo acaba, Ethan tem que voltar para os Estados Unidos, e lá uma surpresa o espera.</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <div class="book-cover">
+              <img src="assets/capa-mare-de-desejo.jpg" alt="Capa do romance Maré de Desejo, de Luca Vasconcelos: dois homens sem camisa rindo no mar ao pôr do sol, com kitesurfistas ao fundo em São Miguel do Gostoso" />
+            </div>
+            <div class="book-info">
+              <span class="incluso-badge">Incluso na assinatura</span><span class="audio-badge">🎧 Com áudio</span>
+              <h3>Maré de Desejo</h3>
+              <p class="book-author">de Luca Vasconcelos</p>
+              <p class="book-lema">&ldquo;A maré trouxe o que faltava.&rdquo;</p>
+              <p class="book-synopsis">Depois de doze anos de casamento, Zech, de São Paulo, e Chalina chegam a São Miguel do Gostoso para umas férias que deveriam salvar a rotina — e Zech conhece Antônio, o Boto, pescador e instrutor de kitesurf. O que começa como uma aula de kitesurf vira um desejo que Zech passou a vida inteira sem admitir.</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <div class="book-cover">
+              <img src="assets/capa-naufragos-do-destino.jpg" alt="Capa do romance Náufragos do Destino, de Dante Ribeiro: dois homens sem camisa abraçados numa praia ao pôr do sol" />
+            </div>
+            <div class="book-info">
+              <span class="incluso-badge">Incluso na assinatura</span><span class="audio-badge">🎧 Com áudio</span>
+              <h3>Náufragos do Destino</h3>
+              <p class="book-author">de Dante Ribeiro</p>
+              <p class="book-lema">&ldquo;Quando o mundo desaparece, o amor se torna a única esperança.&rdquo;</p>
+              <p class="book-synopsis">O iate afunda no meio do oceano, e Gabriel e Rafael acordam sozinhos numa ilha deserta, sem sinal, sem resgate e sem ninguém além um do outro. Entre a luta para sobreviver e as noites sob as estrelas, o medo dá lugar a um desejo que nenhum dos dois consegue mais esconder — e a ilha vira o único mundo onde esse amor pode existir.</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <div class="book-cover">
+              <img src="assets/capa-nosso-segredo.jpg" alt="Capa do romance Nosso Segredo, de Milo Andrade: três homens sem camisa abraçados numa praia ao pôr do sol" />
+            </div>
+            <div class="book-info">
+              <span class="incluso-badge">Incluso na assinatura</span><span class="audio-badge">🎧 Com áudio</span>
+              <h3>Nosso Segredo</h3>
+              <p class="book-author">de Milo Andrade</p>
+              <p class="book-lema">&ldquo;Três homens. Um amor escondido. Uma verdade impossível de silenciar.&rdquo;</p>
+              <p class="book-synopsis">Victor, 38, empresário influente, e Daniel, 34, advogado bem-sucedido, estão juntos há quatro anos — até conhecerem Nicolas, 28, modelo fotográfico determinado a viver sem esconder os sentimentos, e a atração virar uma conexão intensa entre os três. Longe dos olhares da sociedade, constroem um universo particular onde podem amar livremente. Mas um amor vivido às escondidas pode continuar escondido para sempre…?</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <div class="book-cover">
+              <img src="assets/capa-o-amor-que-eu-escondia.jpg" alt="Capa do romance O Amor que Eu Escondia, de Luca Vasconcelos: dois jovens sem camisa sentados no chão do quarto, testas encostadas quase se beijando, com luzinhas acesas ao fundo" />
+            </div>
+            <div class="book-info">
+              <span class="incluso-badge">Incluso na assinatura</span><span class="audio-badge">🎧 Com áudio</span>
+              <h3>O Amor que Eu Escondia</h3>
+              <p class="book-author">de Luca Vasconcelos</p>
+              <p class="book-lema">&ldquo;O primeiro amor não se escolhe. Ele chega — e muda tudo.&rdquo;</p>
+              <p class="book-synopsis">Matheus, 19 anos, nunca namorou e nunca entendeu o que sentia — até perceber que o que sente pelo melhor amigo, Pedro, não é só amizade. Entre a descoberta da própria sexualidade, o medo da família evangélica e a primeira balada, os dois precisam decidir se o amor que escondiam pode, enfim, viver às claras.</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <div class="book-cover">
+              <img src="assets/capa-onde-o-amor-cabe-em-tres.jpg" alt="Capa do romance Onde o Amor Cabe em Três, de Hugo Barros: três homens sem camisa no palco, um deles cantando e tocando violão" />
+            </div>
+            <div class="book-info">
+              <span class="incluso-badge">Incluso na assinatura</span><span class="audio-badge">🎧 Com áudio</span>
+              <h3>Onde o Amor Cabe em Três</h3>
+              <p class="book-author">de Hugo Barros</p>
+              <p class="book-lema">&ldquo;O amor não se divide. Ele se multiplica.&rdquo;</p>
+              <p class="book-synopsis">Davi e Luan vivem um amor de cinco anos em Boa Viagem, no Recife — até Théo voltar à cidade e entrar na vida dos dois. Entre beijos, noites a três e verdades difíceis, o que parecia um amor de dois começa a não caber mais em dois corações… e nenhum dos três sabe até onde isso pode chegar.</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <div class="book-cover">
+              <img src="assets/capa-o-preco-da-lealdade.jpg" alt="Capa do romance O Preço da Lealdade, de Dante Ribeiro: dois homens sem camisa de mãos dadas junto à fogueira no acampamento ao entardecer" />
+            </div>
+            <div class="book-info">
+              <span class="incluso-badge">Incluso na assinatura</span><span class="audio-badge">🎧 Com áudio</span>
+              <h3>O Preço da Lealdade</h3>
+              <p class="book-author">de Dante Ribeiro</p>
+              <p class="book-lema">&ldquo;A lealdade tem um preço. O amor não tem.&rdquo;</p>
+              <p class="book-synopsis">Brasil, 1867, em plena Guerra do Paraguai. Leonardo Vasconcelos, 34 anos, capitão disciplinado e respeitado, recebe a missão de capturar Rafael, 26 anos, desertor acusado de traição. Durante uma travessia por território hostil, os dois ficam isolados de suas tropas e precisam cooperar para sobreviver. A hostilidade inicial transforma-se em cumplicidade, atração e paixão. Mas Rafael guarda um segredo que pode mudar tudo — e, ao descobri-lo, Leonardo percebe que o homem que deveria prender pode ser o único em quem realmente pode confiar.</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <div class="book-cover">
+              <img src="assets/capa-o-reino-dos-tres-reis.jpg" alt="Capa do romance O Reino dos Três Reis, de Hugo Barros: três reis sem camisa e coroados, sentados juntos num trono de pedra, testas juntas" />
+            </div>
+            <div class="book-info">
+              <span class="incluso-badge">Incluso na assinatura</span><span class="audio-badge">🎧 Com áudio</span>
+              <h3>O Reino dos Três Reis</h3>
+              <p class="book-author">de Hugo Barros</p>
+              <p class="book-lema">&ldquo;Três coroas. Três corações. Um amor capaz de destruir ou salvar o mundo.&rdquo;</p>
+              <p class="book-synopsis">Durante séculos, o continente de Eldrath permaneceu dividido entre três reinos rivais, separados por guerras, rivalidades e traições antigas. Quando uma força ancestral desperta e uma profecia esquecida vem à tona, os três reis — Erik, Magnus e Lorian — são obrigados a viver sob o mesmo teto de uma fortaleza encantada. Entre ciúmes, disputas de poder e desejos que nenhum deles esperava, nasce entre os três um amor que nenhum acordo político poderia prever. Mas enquanto a paixão cresce, assassinatos misteriosos, criaturas sobrenaturais e conspirações ameaçam destruir a aliança — e o maior perigo pode estar entre eles.</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <div class="book-cover">
+              <img src="assets/capa-o-terceiro-de-nos-dois.jpg" alt="Capa do romance O Terceiro de Nós Dois, de Hugo Barros: três homens sem camisa sorrindo, abraçados, com a praia do Rio de Janeiro e o morro Dois Irmãos ao fundo ao pôr do sol" />
+            </div>
+            <div class="book-info">
+              <span class="incluso-badge">Incluso na assinatura</span><span class="audio-badge">🎧 Com áudio</span>
+              <h3>O Terceiro de Nós Dois</h3>
+              <p class="book-author">de Hugo Barros</p>
+              <p class="book-lema">&ldquo;O amor não segue regras. Ele cria as próprias.&rdquo;</p>
+              <p class="book-synopsis">Maurício e Renato estão juntos há quinze anos e vivem um casamento aberto. Durante uma viagem ao Rio, conhecem Bruno, um arquiteto de 35 anos — e o que parecia uma experiência passageira vira a possibilidade de um relacionamento a três, enfrentando o julgamento familiar, os ciúmes e os desafios de construir uma relação fora dos padrões.</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <div class="book-cover">
+              <img src="assets/capa-entre-tres-desejos.jpg" alt="Capa do romance O Triângulo, de Milo Andrade: três homens sem camisa abraçados à beira do Guaíba ao pôr do sol, um beijando a bochecha do outro" />
+            </div>
+            <div class="book-info">
+              <span class="incluso-badge">Incluso na assinatura</span><span class="audio-badge">🎧 Com áudio</span>
+              <h3>O Triângulo</h3>
+              <p class="book-author">de Milo Andrade</p>
+              <p class="book-lema">&ldquo;Quando amar dois homens deixa de ser uma escolha.&rdquo;</p>
+              <p class="book-synopsis">Lucas Montenegro, 23, estudante de Arquitetura, Gabriel Azevedo, 24, de Psicologia, e Rafael Vasconcelos, 25, de Direito, passam a dividir um apartamento perto do campus, em Porto Alegre. O que devia ser só convivência estudantil vira uma relação intensa de atração, intimidade e paixão: Lucas deseja Gabriel, Gabriel se sente atraído por Rafael, e Rafael quer os dois. Entre festas universitárias, encontros secretos, noites de intimidade e crises de ciúmes, os três estabelecem uma relação que desafia as convenções — e descobrem que compartilhar o desejo pode ser muito mais do que prazer.</p>
+            </div>
+          </article>
+          
+          <article class="book-card">
+            <div class="book-cover">
+              <img src="assets/capa-o-verao-de-nos-tres.jpg" alt="Capa do romance O Verão que Nos Uniu, de Hugo Barros: três homens sem camisa rindo e abraçados numa praia ao pôr do sol, com falésias vermelhas ao fundo" />
+            </div>
+            <div class="book-info">
+              <span class="incluso-badge">Incluso na assinatura</span><span class="audio-badge">🎧 Com áudio</span>
+              <h3>O Verão que Nos Uniu</h3>
+              <p class="book-author">de Hugo Barros</p>
+              <p class="book-lema">&ldquo;Alguns amores duram um verão — e ficam para sempre.&rdquo;</p>
+              <p class="book-synopsis">Bruno, 30 anos, chegou a Pipa para esquecer um término — e encontrou Gustavo, dono de uma pousada, e Felipe, instrutor de surfe. Entre festas, beijos ardentes e noites de verão, os três vivem um trisal intenso — mas as férias têm prazo, o ciúme chega, e o que parecia só verão começa a pedir mais do que três corações sabem dar… Será que um amor nascido numa estação sobrevive quando ela acaba?</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <div class="book-cover">
+              <img src="assets/capa-quando-nossos-corpos-mentem.jpg" alt="Capa do romance Quando Nossos Corpos Mentem, de Dante Ribeiro: dois homens sem camisa se beijando num terraço à beira-mar ao pôr do sol" />
+            </div>
+            <div class="book-info">
+              <span class="incluso-badge">Incluso na assinatura</span><span class="audio-badge">🎧 Com áudio</span>
+              <h3>Quando Nossos Corpos Mentem</h3>
+              <p class="book-author">de Dante Ribeiro</p>
+              <p class="book-lema">&ldquo;Há desejos que a boca nega, mas o corpo insiste em revelar.&rdquo;</p>
+              <p class="book-synopsis">Henrique Valença sempre acreditou que o desejo poderia ser controlado. Até conhecer Gabriel Montenegro durante uma exposição fotográfica no Recife. Entre encontros secretos, noites de sedução e confissões incompletas, os dois mergulham numa relação na qual a atração é tão intensa quanto a desconfiança — e Gabriel esconde algo que não consegue contar. O que será que ele guarda há tanto tempo… e o que acontece quando a verdade finalmente vem à tona?</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <div class="book-cover">
+              <img src="assets/capa-rivais-na-pista.jpg" alt="Capa do romance Rivais na Pista, de Theo Lemos: dois pilotos de corrida de costas um para o outro, de macacão preto aberto e capacete na mão, numa pista ao pôr do sol, com um carro de corrida e o skyline de Dubai ao fundo" />
+            </div>
+            <div class="book-info">
+              <span class="incluso-badge">Incluso na assinatura</span><span class="audio-badge">🎧 Com áudio</span>
+              <h3>Rivais na Pista</h3>
+              <p class="book-author">de Theo Lemos</p>
+              <p class="book-lema">&ldquo;A velocidade era sua paixão. O amor, seu maior risco.&rdquo;</p>
+              <p class="book-synopsis">Arthur, piloto brasileiro de 29 anos, e Matteo, piloto italiano de 31, são rivais nas pistas e amantes em segredo. Entre Mônaco, Dubai e São Paulo, vivem corridas, festas luxuosas e noites que ninguém pode saber — até que, no meio da temporada, um susto na pista muda tudo. Entre a velocidade e o amor, os dois terão de descobrir em quem confiar… antes que o próximo risco seja o último?</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <div class="book-cover">
+              <img src="assets/capa-terra-a-vista.jpg" alt="Capa do romance Terra à Vista, de Milo Andrade: dois homens de testas encostadas no convés de uma nau ao entardecer, um de roupa de nobre português de 1500 e o outro sem camisa" />
+            </div>
+            <div class="book-info">
+              <span class="incluso-badge">Incluso na assinatura</span><span class="audio-badge">🎧 Com áudio</span>
+              <h3>Terra à Vista</h3>
+              <p class="book-author">de Milo Andrade</p>
+              <p class="book-lema">&ldquo;Eles vieram de mundos diferentes. Encontraram um no outro uma razão para desafiar o próprio destino.&rdquo;</p>
+              <p class="book-synopsis">Março de 1500. A esquadra de Pedro Álvares Cabral avista uma terra que nenhum mapa conhece. Entre os homens que descem à praia está Duarte de Albuquerque, 27 anos, jovem português de família nobre que atravessou o mar carregando um segredo que jamais ousou revelar. Na mata, longe dos outros portugueses, ele se perde — e é encontrado por Arani, 25 anos, indígena corajoso, independente e profundamente ligado ao seu povo. Apesar das diferenças e da barreira do idioma, os dois se reconhecem: a curiosidade vira amizade, a amizade vira desejo e o desejo vira uma paixão que nenhum dos dois consegue ignorar. Enquanto Duarte descobre uma liberdade que jamais experimentou em Portugal, Arani começa a enxergar o que os estrangeiros realmente vieram buscar. E, entre dois mundos que se olham pela primeira vez, Duarte vai precisar decidir o que vale mais: tudo o que deixou para trás — ou o homem que encontrou naquela terra.</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <div class="book-cover">
+              <img src="assets/capa-um-amor-de-peso.jpg" alt="Capa do romance Um Amor de Peso, de Theo Lemos: um confeiteiro de óculos segurando um bolo de chocolate, entre dois homens sem camisa, numa confeitaria" />
+            </div>
+            <div class="book-info">
+              <span class="incluso-badge">Incluso na assinatura</span><span class="audio-badge">🎧 Com áudio</span>
+              <h3>Um Amor de Peso</h3>
+              <p class="book-author">de Theo Lemos</p>
+              <p class="book-lema">&ldquo;Eles tinham beleza, músculos e confiança. Ele tinha o coração que os dois queriam conquistar.&rdquo;</p>
+              <p class="book-synopsis">Felipe Albuquerque, confeiteiro, levava uma vida tranquila até que Leonardo e Rafael — dois homens lindos e antigos rivais de faculdade — entram em sua vida ao mesmo tempo e se apaixonam por ele. Felipe impõe uma regra: quem quiser seu coração terá de mostrar muito mais do que beleza.</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <div class="book-cover">
+              <img src="assets/capa-tres-homens-e-uma-cama.jpg" alt="Capa do romance Uma Cama para Três, de Hugo Barros: três homens sem camisa rindo e brindando com drinques numa piscina de borda infinita ao pôr do sol, com o selo ROMANCE GAY" />
+            </div>
+            <div class="book-info">
+              <span class="incluso-badge">Incluso na assinatura</span><span class="audio-badge">🎧 Com áudio</span>
+              <h3>Uma Cama para Três</h3>
+              <p class="book-author">de Hugo Barros</p>
+              <p class="book-lema">&ldquo;O desejo os aproximou. O amor os manteve juntos.&rdquo;</p>
+              <p class="book-synopsis">Eduardo e Rafael são um casal há cinco anos, mas a rotina esfriou o desejo. De férias numa casa de praia, conhecem Matheus, personal trainer de 28 anos — e a química entre os três é imediata. O que começa como uma experiência sem promessas vira uma paixão compartilhada, e os três precisam descobrir se um amor a três cabe na vida de todos.</p>
+            </div>
+          </article>
+          <p class="biblio-note">A biblioteca está crescendo: <strong>os romances estão em produção</strong> e novos títulos entram toda semana. O que você vê aqui é só o começo — vai ter muito mais do que estes 25 livros.</p>
+        </div>
+      </section>
+
+      <!-- EXCLUSIVOS PARA ASSINANTES -->
+      <section class="exclusivos-sec" id="exclusivos" aria-labelledby="exclusivos-title">
+        <div class="wrap">
+          <div class="exclusivos-head">
+            <span class="exclusivos-kicker">Só para quem assina</span>
+            <h2 id="exclusivos-title">Conteúdo exclusivo para assinantes</h2>
+            <p>Dentro do clube há romances exclusivos para assinantes, que não aparecem aqui fora. Para conhecer essas histórias, é preciso assinar.</p>
+          </div>
+          <div class="exclusivos-cta">
+            <a class="btn" href="https://www.instagram.com/romancegayplus/" target="_blank" rel="noopener">Seguir no Instagram</a>
+            <p class="pay-note">Assine a partir de <strong>18 de dezembro</strong> — R$ 9,90/mês, cancele quando quiser — e tenha acesso a todo o conteúdo do clube.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CURADOR -->
+      <section style="padding-top: 0;">
+        <div class="wrap">
+          <div class="curador">
+            <div class="curador-avatar" aria-hidden="true">TL</div>
+            <div>
+              <h3>Quem escreve e seleciona: Theo Lemos</h3>
+              <p>Theo Lemos é o autor e curador do Romance Gay+. É ele quem escreve e escolhe cada história que chega aos assinantes — romances feitos para emocionar, provocar e ficar na memória.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" style="padding-top: 0;">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Perguntas frequentes</h2>
+          </div>
+          <div class="faq-list">
+            <details class="faq">
+              <summary>Quanto custa a assinatura?</summary>
+              <p>R$ 9,90 por mês, em um plano único com tudo incluído. Não há taxa de adesão nem outros pacotes.</p>
+            </details>
+            <details class="faq">
+              <summary>Quantos romances eu recebo?</summary>
+              <p>Um romance novo por semana: são 4 romances novos por mês e 52 por ano, todos disponíveis na sua biblioteca enquanto a assinatura estiver ativa.</p>
+            </details>
+            <details class="faq">
+              <summary>Onde posso ler?</summary>
+              <p>No celular, no tablet ou no computador. Você lê no aparelho que tiver à mão, no seu ritmo.</p>
+            </details>
+            <details class="faq">
+              <summary>Posso cancelar quando quiser?</summary>
+              <p>Pode. A assinatura não tem fidelidade nem multa: você cancela quando quiser e não é cobrado nos meses seguintes.</p>
+            </details>
+            <details class="faq">
+              <summary>Como é feito o pagamento?</summary>
+              <p>O pagamento é feito pelo Mercado Pago. A assinatura é recorrente, de R$ 9,90/mês, e você cancela quando quiser.</p>
+            </details>
+            <details class="faq">
+              <summary>Paguei e ainda não consigo criar minha conta. E agora?</summary>
+              <p>É normal: depois do pagamento no Mercado Pago, a liberação do acesso leva de 15 a 20 minutos. Aguarde esse prazo e crie sua conta na área de membros com o mesmo e-mail usado no pagamento.</p>
+            </details>
+            <details class="faq">
+              <summary>Preciso ser maior de idade?</summary>
+              <p>Sim. O Romance Gay+ é um clube de conteúdo adulto, exclusivo para maiores de 18 anos.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="age-warning">
+          <span class="badge18">18+</span>
+          <p><strong>Conteúdo adulto — proibido para menores de 18 anos.</strong> O Romance Gay+ publica romances com conteúdo adulto, destinados exclusivamente ao público maior de idade. Ao assinar, você declara ter 18 anos ou mais.</p>
+        </div>
+        <div class="foot-grid">
+          <div>
+            <h3>Privacidade</h3>
+            <p>Tratamos seus dados pessoais conforme a Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018). Coletamos apenas o necessário para manter sua assinatura e sua biblioteca, não vendemos seus dados a terceiros e você pode solicitar a qualquer momento o acesso, a correção ou a exclusão das suas informações.</p>
+          </div>
+          <div>
+            <h3>Termos de uso — resumo</h3>
+            <p>A assinatura é pessoal e intransferível, com cobrança mensal de R$ 9,90 até o cancelamento, que pode ser feito a qualquer momento, sem multa. Os romances são para leitura individual dentro do clube; a reprodução ou redistribuição do conteúdo não é permitida.</p>
+          </div>
+        </div>
+        <div class="foot-bottom">
+          <span>© 2026 Romance Gay+ — um clube de Theo Lemos</span>
+          <span><a href="mailto:romancegayplus@gmail.com?subject=Romance%20Gay%2B%20%E2%80%94%20Fale%20conosco" style="color: var(--magenta-bright); font-weight: 600;">Fale conosco: romancegayplus@gmail.com</a></span>
+          <span>Conteúdo adulto · Somente para maiores de 18 anos</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var btn = document.getElementById('menu-btn');
+        var menu = document.getElementById('mobile-menu');
+        function fecharMenu() {
+          menu.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+          btn.setAttribute('aria-label', 'Abrir menu de navegação');
+        }
+        btn.addEventListener('click', function () {
+          var aberto = menu.classList.toggle('open');
+          btn.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+          btn.setAttribute('aria-label', aberto ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
+        });
+        menu.addEventListener('click', function (e) {
+          if (e.target.closest('a')) fecharMenu();
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && menu.classList.contains('open')) {
+            fecharMenu();
+            btn.focus();
+          }
+        });
+        window.addEventListener('resize', function () {
+          if (window.innerWidth > 860) fecharMenu();
+        });
+      })();
+    </script>
+
+    <script>
+      (function () {
+        function esc(t){var d=document.createElement('div');d.textContent=t||'';return d.innerHTML;}
+        function fill(id,items,kind){
+          var ol=document.getElementById(id); if(!ol||!items||!items.length) return;
+          ol.innerHTML=items.slice(0,5).map(function(it,i){
+            var unit=kind==='reading'?(it.count===1?'leitura':'leituras'):(it.count===1?'capítulo ouvido':'capítulos ouvidos');
+            return '<li class="ranking-item"><span class="ranking-pos">'+(i+1)+'º</span>'+
+              '<img src="assets/capa-'+esc(it.slug)+'.jpg" alt="" loading="lazy">'+
+              '<span class="ranking-body"><strong>'+esc(it.title)+'</strong><small>'+esc(it.author)+' · '+it.count+' '+unit+'</small></span></li>';
+          }).join('');
+        }
+        fetch('https://sstuqlnwkukmdjmibmyy.supabase.co/functions/v1/ranking',{headers:{apikey:'sb_publishable_NlN5u103v7MFIZHceJETfA_rKYzpKIc',Authorization:'Bearer sb_publishable_NlN5u103v7MFIZHceJETfA_rKYzpKIc'}})
+          .then(function(r){return r.json();})
+          .then(function(r){fill('ranking-read',r.mostRead,'reading');fill('ranking-listen',r.mostListened,'audio');})
+          .catch(function(){});
+      })();
+    </script>
+
+    <script>
+      (function () {
+        fetch('https://sstuqlnwkukmdjmibmyy.supabase.co/functions/v1/next-launch',{headers:{apikey:'sb_publishable_NlN5u103v7MFIZHceJETfA_rKYzpKIc'}})
+          .then(function(r){return r.json();})
+          .then(function(r){
+            if(!r.started||!r.launchAt) return;
+            var target=new Date(r.launchAt).getTime();
+            document.getElementById('countdown-title').textContent=r.title||'';
+            document.getElementById('countdown-author').textContent=r.author?('de '+r.author):'';
+            document.getElementById('countdown-date').textContent='Lançamento em '+new Date(target).toLocaleDateString('pt-BR',{day:'numeric',month:'long'})+'.';
+            document.getElementById('countdown').hidden=false;
+            var clock=document.getElementById('countdown-clock');
+            function tick(){
+              var diff=target-Date.now();
+              if(diff<=0){clock.textContent='É hoje! 🎉';return;}
+              var d=Math.floor(diff/864e5),h=Math.floor(diff/36e5)%24,m=Math.floor(diff/6e4)%60,sec=Math.floor(diff/1e3)%60;
+              clock.textContent=d+' '+(d===1?'dia':'dias')+' · '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');
+              setTimeout(tick,1000);
+            }
+            tick();
+          }).catch(function(){});
+      })();
+    </script>
+
+    <script>
+      (function () {
+        var BOOKS = [{"slug": "a-melhor-idade-para-amar", "title": "A Melhor Idade para Amar", "author": "Theo Lemos", "tagline": "Eles passaram metade da vida procurando respostas. Agora, finalmente, encontraram motivos para amar.", "tags": ["praia", "recomeco", "fofo", "viagem", "emocionante"]}, {"slug": "a-parte-de-mim-que-faltava", "title": "A Parte de Mim que Faltava", "author": "Theo Lemos", "tagline": "Às vezes, é preciso abandonar a vida que imaginamos para descobrir quem realmente somos.", "tags": ["praia", "proibido", "drama", "casa", "emocionante"]}, {"slug": "a-sociedade-dos-desejos", "title": "A Sociedade dos Desejos", "author": "Milo Andrade", "tagline": "Muitas alianças. Poucas verdades.", "tags": ["cidade", "tres", "quente", "festa", "ousado"]}, {"slug": "entre-quatro", "title": "A Troca", "author": "Milo Andrade", "tagline": "Dois casamentos. Quatro homens. Uma troca de parceiros. Um segredo capaz de mudar tudo.", "tags": ["natureza", "tres", "quente", "viagem", "ousado"]}, {"slug": "amor-em-tempo-de-carnaval", "title": "Amor em Tempo de Carnaval", "author": "Luca Vasconcelos", "tagline": "No carnaval, tudo é permitido. Até se apaixonar.", "tags": ["cidade", "dois", "quente", "festa", "leve"]}, {"slug": "o-ultimo-segredo-de-nos-dois", "title": "Antes que o Passado Nos Alcance", "author": "Dante Ribeiro", "tagline": "Alguns amores sobrevivem ao tempo. Outros precisam sobreviver à verdade.", "tags": ["praia", "proibido", "misterio", "viagem", "emocionante"]}, {"slug": "colecionador-de-encontros", "title": "Colecionador de Encontros", "author": "Theo Lemos", "tagline": "Ele colecionava encontros. Até aprender a ficar.", "tags": ["cidade", "recomeco", "drama", "festa", "emocionante"]}, {"slug": "desejo-proibido", "title": "Desejo Proibido", "author": "Theo Lemos", "tagline": "O desejo não escolhe hora, lugar — nem estado civil.", "tags": ["cidade", "proibido", "quente", "casa", "drama"]}, {"slug": "do-odio-ao-desejo", "title": "Do Ódio ao Desejo", "author": "Luca Vasconcelos", "tagline": "Odiava ele de dia. Desejava ele de noite.", "tags": ["cidade", "dois", "quente", "trabalho", "leve"]}, {"slug": "entre-o-vento-e-o-mar", "title": "Entre o Vento e o Mar", "author": "Dante Ribeiro", "tagline": "O vento traz. O mar leva.", "tags": ["praia", "dois", "drama", "trabalho", "emocionante"]}, {"slug": "mare-de-desejo", "title": "Maré de Desejo", "author": "Luca Vasconcelos", "tagline": "A maré trouxe o que faltava.", "tags": ["praia", "proibido", "quente", "viagem", "emocionante"]}, {"slug": "naufragos-do-destino", "title": "Náufragos do Destino", "author": "Dante Ribeiro", "tagline": "Quando o mundo desaparece, o amor se torna a única esperança.", "tags": ["natureza", "dois", "drama", "viagem", "emocionante"]}, {"slug": "nosso-segredo", "title": "Nosso Segredo", "author": "Milo Andrade", "tagline": "Três homens. Um amor escondido. Uma verdade impossível de silenciar.", "tags": ["cidade", "tres", "drama", "casa", "emocionante"]}, {"slug": "o-amor-que-eu-escondia", "title": "O Amor que Eu Escondia", "author": "Luca Vasconcelos", "tagline": "O primeiro amor não se escolhe. Ele chega — e muda tudo.", "tags": ["cidade", "dois", "fofo", "casa", "emocionante"]}, {"slug": "o-jogo-da-pegacao", "title": "O Jogo da Pegação", "author": "Theo Lemos", "tagline": "Quem pega por esporte, um dia é pego.", "tags": ["praia", "dois", "quente", "festa", "leve"]}, {"slug": "o-preco-da-lealdade", "title": "O Preço da Lealdade", "author": "Dante Ribeiro", "tagline": "A lealdade tem um preço. O amor não tem.", "tags": ["outro", "dois", "drama", "viagem", "epico"]}, {"slug": "o-reino-dos-tres-reis", "title": "O Reino dos Três Reis", "author": "Hugo Barros", "tagline": "Três coroas. Três corações. Um amor capaz de destruir ou salvar o mundo.", "tags": ["outro", "tres", "misterio", "casa", "epico"]}, {"slug": "o-terceiro-de-nos-dois", "title": "O Terceiro de Nós Dois", "author": "Hugo Barros", "tagline": "O amor não segue regras. Ele cria as próprias.", "tags": ["praia", "tres", "drama", "viagem", "emocionante"]}, {"slug": "entre-tres-desejos", "title": "O Triângulo", "author": "Milo Andrade", "tagline": "Quando amar dois homens deixa de ser uma escolha.", "tags": ["cidade", "tres", "quente", "casa", "ousado"]}, {"slug": "o-verao-de-nos-tres", "title": "O Verão que Nos Uniu", "author": "Hugo Barros", "tagline": "Alguns amores duram um verão — e ficam para sempre.", "tags": ["praia", "tres", "quente", "viagem", "leve"]}, {"slug": "onde-o-amor-cabe-em-tres", "title": "Onde o Amor Cabe em Três", "author": "Hugo Barros", "tagline": "O amor não se divide. Ele se multiplica.", "tags": ["praia", "tres", "fofo", "casa", "emocionante"]}, {"slug": "quando-nossos-corpos-mentem", "title": "Quando Nossos Corpos Mentem", "author": "Dante Ribeiro", "tagline": "Há desejos que a boca nega, mas o corpo insiste em revelar.", "tags": ["praia", "proibido", "misterio", "trabalho", "ousado"]}, {"slug": "rivais-na-pista", "title": "Rivais na Pista", "author": "Theo Lemos", "tagline": "A velocidade era sua paixão. O amor, seu maior risco.", "tags": ["cidade", "proibido", "quente", "trabalho", "ousado"]}, {"slug": "terra-a-vista", "title": "Terra à Vista", "author": "Milo Andrade", "tagline": "Eles vieram de mundos diferentes. Encontraram um no outro uma razão para desafiar o próprio destino.", "tags": ["outro", "dois", "drama", "viagem", "epico"]}, {"slug": "tres-homens-e-uma-cama", "title": "Uma Cama para Três", "author": "Hugo Barros", "tagline": "O desejo os aproximou. O amor os manteve juntos.", "tags": ["praia", "tres", "quente", "viagem", "leve"]}, {"slug": "um-amor-de-peso", "title": "Um Amor de Peso", "author": "Theo Lemos", "tagline": "Eles tinham beleza, músculos e confiança. Ele tinha o coração que os dois queriam conquistar.", "tags": ["cidade", "tres", "fofo", "trabalho", "leve"]}];
+        var QUESTIONS = [["Que clima você quer agora?", [["praia", "🏖️ Praia e verão"], ["cidade", "🌃 Cidade e noite"], ["natureza", "🌿 Natureza e aventura"], ["outro", "👑 Outro tempo, outro mundo"]]], ["Que tipo de relação te prende?", [["dois", "💘 Dois homens, um amor"], ["tres", "🔥 Três (ou mais) corações"], ["proibido", "🤫 Proibido e cheio de segredo"], ["recomeco", "🌅 Recomeço e maturidade"]]], ["Qual o tom ideal?", [["fofo", "🥰 Fofo e romântico"], ["quente", "🌶️ Quente, sem freio"], ["drama", "💔 Drama que aperta o peito"], ["misterio", "🕵️ Mistério e reviravolta"]]], ["Onde a história acontece?", [["festa", "🎉 Festa e balada"], ["trabalho", "💼 Trabalho e rivalidade"], ["viagem", "✈️ Viagem e lugar novo"], ["casa", "🏠 Casa, família e rotina"]]], ["Como você quer sair da leitura?", [["leve", "😄 Leve e sorrindo"], ["emocionante", "🥹 Emocionado"], ["ousado", "😈 Provocado e ousado"], ["epico", "⚔️ Como quem viveu uma saga"]]]];
+        var step = 0, answers = [];
+        function esc(t){var d=document.createElement('div');d.textContent=t||'';return d.innerHTML;}
+        function render(){
+          var body=document.getElementById('quiz-body'); if(!body) return;
+          if(step<QUESTIONS.length){
+            var q=QUESTIONS[step];
+            body.innerHTML='<p class="quiz-progress">Pergunta '+(step+1)+' de '+QUESTIONS.length+'</p>'+
+              '<p class="quiz-question">'+esc(q[0])+'</p><div class="quiz-options">'+
+              q[1].map(function(o){return '<button type="button" class="quiz-option" data-quiz="'+esc(o[0])+'">'+esc(o[1])+'</button>';}).join('')+
+              '</div>'+(step?'<button type="button" class="quiz-back" id="quiz-back">← Voltar</button>':'');
+            body.querySelectorAll('[data-quiz]').forEach(function(b){b.addEventListener('click',function(){answers[step]=b.dataset.quiz;step++;render();});});
+            var back=document.getElementById('quiz-back');
+            if(back) back.addEventListener('click',function(){step--;render();});
+            return;
+          }
+          var top=BOOKS.map(function(b){return {b:b,s:answers.filter(function(a){return b.tags.indexOf(a)>=0;}).length};})
+            .sort(function(x,y){return y.s-x.s||x.b.title.localeCompare(y.b.title);}).slice(0,3);
+          body.innerHTML='<p class="quiz-question">✨ Estes combinam com você:</p><div class="quiz-results">'+
+            top.map(function(it,i){var b=it.b;return '<article class="quiz-result"><img src="assets/capa-'+esc(b.slug)+'.jpg" alt="Capa do romance '+esc(b.title)+'" loading="lazy"><div>'+
+              '<p class="quiz-rank">'+(i+1)+'ª indicação · '+it.s+' de '+QUESTIONS.length+' combinações</p><h3>'+esc(b.title)+'</h3>'+
+              '<p class="book-author">de '+esc(b.author)+'</p><p class="quiz-tagline">&ldquo;'+esc(b.tagline)+'&rdquo;</p></div></article>';}).join('')+
+            '</div><p class="pay-note">Todos inclusos na assinatura, para ler e ouvir na área de membros. Assinaturas a partir de <strong>18 de dezembro</strong> — R$ 9,90/mês.</p>'+
+            '<p style="margin:16px 0 0;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#biblioteca">Ver na Biblioteca</a>'+
+            '<button type="button" class="btn btn-ghost" id="quiz-again">↻ Refazer o quiz</button></p>';
+          document.getElementById('quiz-again').addEventListener('click',function(){step=0;answers=[];render();});
+        }
+        render();
+      })();
+    </script>
+
+    <script>
+      (function () {
+        var TRECHOS = [{"slug": "a-melhor-idade-para-amar", "title": "A Melhor Idade para Amar", "author": "Theo Lemos", "quote": "Eles passaram metade da vida procurando respostas. Agora, finalmente, encontraram motivos para amar."}, {"slug": "a-parte-de-mim-que-faltava", "title": "A Parte de Mim que Faltava", "author": "Theo Lemos", "quote": "Às vezes, é preciso abandonar a vida que imaginamos para descobrir quem realmente somos."}, {"slug": "a-sociedade-dos-desejos", "title": "A Sociedade dos Desejos", "author": "Milo Andrade", "quote": "Muitas alianças. Poucas verdades."}, {"slug": "entre-quatro", "title": "A Troca", "author": "Milo Andrade", "quote": "Dois casamentos. Quatro homens. Uma troca de parceiros. Um segredo capaz de mudar tudo."}, {"slug": "amor-em-tempo-de-carnaval", "title": "Amor em Tempo de Carnaval", "author": "Luca Vasconcelos", "quote": "No carnaval, tudo é permitido. Até se apaixonar."}, {"slug": "o-ultimo-segredo-de-nos-dois", "title": "Antes que o Passado Nos Alcance", "author": "Dante Ribeiro", "quote": "Alguns amores sobrevivem ao tempo. Outros precisam sobreviver à verdade."}, {"slug": "colecionador-de-encontros", "title": "Colecionador de Encontros", "author": "Theo Lemos", "quote": "Ele colecionava encontros. Até aprender a ficar."}, {"slug": "desejo-proibido", "title": "Desejo Proibido", "author": "Theo Lemos", "quote": "O desejo não escolhe hora, lugar — nem estado civil."}, {"slug": "do-odio-ao-desejo", "title": "Do Ódio ao Desejo", "author": "Luca Vasconcelos", "quote": "Odiava ele de dia. Desejava ele de noite."}, {"slug": "entre-o-vento-e-o-mar", "title": "Entre o Vento e o Mar", "author": "Dante Ribeiro", "quote": "O vento traz. O mar leva."}, {"slug": "mare-de-desejo", "title": "Maré de Desejo", "author": "Luca Vasconcelos", "quote": "A maré trouxe o que faltava."}, {"slug": "naufragos-do-destino", "title": "Náufragos do Destino", "author": "Dante Ribeiro", "quote": "Quando o mundo desaparece, o amor se torna a única esperança."}, {"slug": "nosso-segredo", "title": "Nosso Segredo", "author": "Milo Andrade", "quote": "Três homens. Um amor escondido. Uma verdade impossível de silenciar."}, {"slug": "o-amor-que-eu-escondia", "title": "O Amor que Eu Escondia", "author": "Luca Vasconcelos", "quote": "O primeiro amor não se escolhe. Ele chega — e muda tudo."}, {"slug": "o-jogo-da-pegacao", "title": "O Jogo da Pegação", "author": "Theo Lemos", "quote": "Quem pega por esporte, um dia é pego."}, {"slug": "o-preco-da-lealdade", "title": "O Preço da Lealdade", "author": "Dante Ribeiro", "quote": "A lealdade tem um preço. O amor não tem."}, {"slug": "o-reino-dos-tres-reis", "title": "O Reino dos Três Reis", "author": "Hugo Barros", "quote": "Três coroas. Três corações. Um amor capaz de destruir ou salvar o mundo."}, {"slug": "o-terceiro-de-nos-dois", "title": "O Terceiro de Nós Dois", "author": "Hugo Barros", "quote": "O amor não segue regras. Ele cria as próprias."}, {"slug": "entre-tres-desejos", "title": "O Triângulo", "author": "Milo Andrade", "quote": "Quando amar dois homens deixa de ser uma escolha."}, {"slug": "o-verao-de-nos-tres", "title": "O Verão que Nos Uniu", "author": "Hugo Barros", "quote": "Alguns amores duram um verão — e ficam para sempre."}, {"slug": "onde-o-amor-cabe-em-tres", "title": "Onde o Amor Cabe em Três", "author": "Hugo Barros", "quote": "O amor não se divide. Ele se multiplica."}, {"slug": "quando-nossos-corpos-mentem", "title": "Quando Nossos Corpos Mentem", "author": "Dante Ribeiro", "quote": "Há desejos que a boca nega, mas o corpo insiste em revelar."}, {"slug": "rivais-na-pista", "title": "Rivais na Pista", "author": "Theo Lemos", "quote": "A velocidade era sua paixão. O amor, seu maior risco."}, {"slug": "terra-a-vista", "title": "Terra à Vista", "author": "Milo Andrade", "quote": "Eles vieram de mundos diferentes. Encontraram um no outro uma razão para desafiar o próprio destino."}, {"slug": "tres-homens-e-uma-cama", "title": "Uma Cama para Três", "author": "Hugo Barros", "quote": "O desejo os aproximou. O amor os manteve juntos."}, {"slug": "um-amor-de-peso", "title": "Um Amor de Peso", "author": "Theo Lemos", "quote": "Eles tinham beleza, músculos e confiança. Ele tinha o coração que os dois queriam conquistar."}];
+        var parts = new Intl.DateTimeFormat('en-CA', {timeZone:'America/Sao_Paulo', year:'numeric', month:'2-digit', day:'2-digit'}).formatToParts(new Date());
+        var y=+parts.find(function(p){return p.type==='year';}).value;
+        var mo=+parts.find(function(p){return p.type==='month';}).value;
+        var d=+parts.find(function(p){return p.type==='day';}).value;
+        var dayNumber=Math.floor(Date.UTC(y,mo-1,d)/864e5);
+        var item=TRECHOS[((dayNumber%TRECHOS.length)+TRECHOS.length)%TRECHOS.length];
+        var cover=document.getElementById('trecho-cover');
+        cover.src='assets/capa-'+item.slug+'.jpg';
+        cover.alt='Capa do romance '+item.title;
+        document.getElementById('trecho-quote').textContent='\u201C'+item.quote+'\u201D';
+        document.getElementById('trecho-book').innerHTML='<strong></strong> · de <span></span>';
+        document.querySelector('#trecho-book strong').textContent=item.title;
+        document.querySelector('#trecho-book span').textContent=item.author;
+        document.getElementById('trecho-date').textContent='Trecho de '+new Date(Date.UTC(y,mo-1,d,12)).toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo',day:'numeric',month:'long',year:'numeric'})+' · amanhã tem outro romance.';
+      })();
+    </script>
+  </body>
+</html>
