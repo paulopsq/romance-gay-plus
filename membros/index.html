@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Romance Gay+ — Área de membros</title>
+<meta name="description" content="Área de membros do clube Romance Gay+: um romance novo toda semana, para ler online.">
+<link rel="stylesheet" href="styles.css?v=20261217f">
+<script src="config.js"></script>
+<!-- Supabase JS v2 (UMD, versão fixada; arquivo real do pacote, sem .min.js gerado) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.43.4/dist/umd/supabase.js"></script>
+</head>
+<body>
+<header class="topbar" id="topbar" hidden>
+  <a class="brand" href="#" id="brand-home">ROMANCE GAY<span class="brand-plus">+</span></a>
+  <nav class="topnav" aria-label="Navegação da área de membros">
+    <button type="button" class="nav-btn" data-nav="library">Biblioteca</button>
+    <button type="button" class="nav-btn" data-nav="profile">Perfil</button>
+    <button type="button" class="nav-btn" data-nav="admin" id="nav-admin" hidden>Administração</button>
+    <button type="button" class="nav-btn nav-btn--exit" id="btn-logout">Sair</button>
+  </nav>
+</header>
+
+<main class="container">
+
+  <!-- ============ 1. ACESSO (deslogado) ============ -->
+  <section id="view-auth" class="view" aria-label="Acesso à área de membros">
+    <div class="collage" id="collage" aria-hidden="true"></div>
+
+    <h1 class="hero-title">ROMANCE GAY<span class="brand-plus">+</span></h1>
+    <p class="hero-sub">O clube de romances gays: um romance novo toda semana, para ler online aqui na área de membros.</p>
+
+    <div class="adult-box">
+      <span class="seal-18" aria-label="Conteúdo para maiores de 18 anos">18+</span>
+      <p>Conteúdo adulto. Os romances deste clube têm cenas de sexo explícito e são destinados apenas a maiores de 18 anos. Ao entrar ou criar sua conta, você confirma que tem 18 anos ou mais.</p>
+    </div>
+
+    <div class="how">
+      <h2>Como funciona</h2>
+      <ol class="steps">
+        <li><strong>1.</strong> Assine o clube no Mercado Pago — são R$ 9,90 por mês e você cancela quando quiser. <strong>Depois do pagamento, a liberação do acesso leva de 15 a 20 minutos.</strong></li>
+        <li><strong>2.</strong> Volte aqui e crie sua conta usando o mesmo e-mail do pagamento.</li>
+        <li><strong>3.</strong> Entre e leia os livros aqui mesmo, na biblioteca — a leitura é online, com o seu e-mail, sem baixar arquivos.</li>
+      </ol>
+      <p class="mp-link-line">Ainda não é assinante? <a href="https://mpago.la/2sb6sEB" target="_blank" rel="noopener">Toque aqui para assinar por R$ 9,90/mês no Mercado Pago</a> e depois crie sua conta aqui com o mesmo e-mail da assinatura.</p>
+    </div>
+
+    <div class="auth-card">
+      <div class="tabs" role="tablist" aria-label="Entrar ou criar conta">
+        <button type="button" class="tab is-active" id="tab-login" role="tab" aria-selected="true">Entrar</button>
+        <button type="button" class="tab" id="tab-signup" role="tab" aria-selected="false">Criar conta</button>
+      </div>
+
+      <div class="auth-error" id="auth-error" role="alert" hidden></div>
+      <div class="auth-error__action" id="auth-error-action" hidden>
+        <a class="btn btn--mp" href="https://mpago.la/2sb6sEB" target="_blank" rel="noopener">Assinar no Mercado Pago — R$ 9,90/mês</a>
+      </div>
+
+      <!-- Entrar -->
+      <form id="form-login" novalidate>
+        <label class="field">
+          <span>E-mail</span>
+          <input type="email" id="login-email" autocomplete="email" placeholder="voce@exemplo.com" required>
+        </label>
+        <label class="field">
+          <span>Senha</span>
+          <input type="password" id="login-password" autocomplete="current-password" placeholder="Sua senha" required>
+        </label>
+        <button type="submit" class="btn btn--primary" id="btn-login">Entrar na área de membros</button>
+        <p class="forgot">Esqueceu a senha? <button type="button" class="link-btn" id="btn-forgot">Toque aqui para receber um e-mail e criar uma nova</button>.</p>
+      </form>
+
+      <!-- Criar conta -->
+      <form id="form-signup" novalidate hidden>
+        <label class="field">
+          <span>Seu nome</span>
+          <input type="text" id="signup-name" autocomplete="name" placeholder="Como podemos te chamar?" required>
+        </label>
+        <label class="field">
+          <span>E-mail</span>
+          <input type="email" id="signup-email" autocomplete="email" placeholder="voce@exemplo.com" required>
+          <small class="hint">Use o mesmo e-mail da sua assinatura no Mercado Pago. Se você acabou de pagar, aguarde de 15 a 20 minutos para o acesso ser liberado.</small>
+        </label>
+        <label class="field">
+          <span>Senha</span>
+          <input type="password" id="signup-password" autocomplete="new-password" placeholder="Mínimo de 8 caracteres" required>
+          <small class="hint">Mínimo de 8 caracteres</small>
+        </label>
+        <button type="submit" class="btn btn--primary" id="btn-signup">Criar minha conta</button>
+      </form>
+
+      <!-- Recuperar senha (pedir o e-mail) -->
+      <form id="form-recover" novalidate hidden>
+        <h2 class="recover-title">Recuperar senha</h2>
+        <p class="recover-text">Digite o e-mail da sua conta. Enviamos um link para você criar uma senha nova — se não achar o e-mail, olhe no spam.</p>
+        <label class="field">
+          <span>E-mail</span>
+          <input type="email" id="recover-email" autocomplete="email" placeholder="voce@exemplo.com" required>
+        </label>
+        <button type="submit" class="btn btn--primary" id="btn-recover">Enviar link para trocar a senha</button>
+        <p class="forgot"><button type="button" class="link-btn" id="btn-recover-back">Voltar para entrar</button></p>
+      </form>
+
+      <!-- Nova senha (chegou pelo link do e-mail) -->
+      <form id="form-reset" novalidate hidden>
+        <h2 class="recover-title">Criar senha nova</h2>
+        <p class="recover-text">Você chegou pelo link do e-mail. Digite a senha nova duas vezes e toque no botão.</p>
+        <label class="field">
+          <span>Senha nova</span>
+          <input type="password" id="reset-password" autocomplete="new-password" placeholder="Mínimo de 8 caracteres" required>
+          <small class="hint">Mínimo de 8 caracteres</small>
+        </label>
+        <label class="field">
+          <span>Repita a senha nova</span>
+          <input type="password" id="reset-password2" autocomplete="new-password" placeholder="A mesma senha de novo" required>
+        </label>
+        <button type="submit" class="btn btn--primary" id="btn-reset">Salvar senha nova</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ 2. BIBLIOTECA (logado) ============ -->
+  <section id="view-library" class="view" aria-label="Biblioteca" hidden>
+    <h1 class="page-title">Biblioteca</h1>
+    <p class="page-sub" id="library-count">29 romances inclusos na sua assinatura — 3 exclusivos para assinantes e 26 demais romances (incluindo O Reino dos Três Reis, livro 1 da trilogia) — leitura online e áudio nos livros marcados</p>
+    <div class="exclusive-block">
+      <h2 class="exclusive-title">Exclusivos para assinantes</h2>
+      <p class="exclusive-intro">Estes romances são exclusivos para assinantes do clube — é só tocar em Ler agora e ler online aqui, como os demais.</p>
+      <div class="books-grid" id="exclusive-grid"></div>
+    </div>
+    <div class="trilogy-block">
+      <h2 class="trilogy-title">Trilogias</h2>
+      <p class="trilogy-intro">Histórias em três livros, para acompanhar do começo ao fim. A primeira trilogia do clube já começou.</p>
+      <div class="trilogy-grid">
+        <article class="trilogy-item">
+          <img src="assets/capa-o-reino-dos-tres-reis.jpg" alt="Capa de O Reino dos Três Reis">
+          <p class="trilogy-book">Livro 1 — O Reino dos Três Reis</p>
+          <p class="trilogy-status">Já disponível em Demais romances, abaixo</p>
+        </article>
+        <article class="trilogy-item trilogy-soon">
+          <img src="assets/capa-o-reino-dos-tres-reis.jpg" alt="Capa de A Profecia Adulterada">
+          <span class="trilogy-badge">EM BREVE</span>
+          <p class="trilogy-book">Livro 2 — A Profecia Adulterada</p>
+          <p class="trilogy-status">Em breve — Final de janeiro</p>
+        </article>
+        <article class="trilogy-item trilogy-soon">
+          <img src="assets/capa-o-reino-dos-tres-reis.jpg" alt="Capa de A Última Batalha">
+          <span class="trilogy-badge">EM BREVE</span>
+          <p class="trilogy-book">Livro 3 — A Última Batalha</p>
+          <p class="trilogy-status">Em breve — Fevereiro</p>
+        </article>
+      </div>
+    </div>
+    <h2 class="library-section-title">Demais romances</h2>
+    <div class="books-grid" id="books-grid"></div>
+    <p class="library-foot">A leitura é feita aqui dentro, com a sua conta: é só tocar em Ler agora no livro que você quer. Nos livros com áudio, toque em Ouvir para escutar capítulo a capítulo. Como nada é baixado para o aparelho, a leitura e a escuta precisam de internet.</p>
+  </section>
+
+  <!-- ============ 3. LEITOR ============ -->
+  <section id="view-reader" class="view" aria-label="Leitor" hidden>
+    <button type="button" class="btn btn--ghost" id="btn-back-library">← Voltar para a biblioteca</button>
+    <h1 class="page-title reader-title" id="reader-title"></h1>
+    <p class="page-sub" id="reader-author"></p>
+    <p class="reader-status" id="reader-status" role="status">Carregando o livro…</p>
+    <div class="reader-canvas-wrap">
+      <canvas id="reader-canvas"></canvas>
+    </div>
+    <div class="reader-controls">
+      <button type="button" class="btn btn--ghost" id="btn-prev-page">Página anterior</button>
+      <span class="reader-page" id="reader-page">Página — de —</span>
+      <button type="button" class="btn btn--ghost" id="btn-next-page">Próxima página</button>
+    </div>
+    <div class="reader-controls reader-zoom-controls">
+      <span class="reader-zoom-label">Zoom da letra:</span>
+      <button type="button" class="btn btn--ghost" id="btn-zoom-out" aria-label="Diminuir o zoom">A−</button>
+      <span class="reader-page" id="reader-zoom-label">100%</span>
+      <button type="button" class="btn btn--ghost" id="btn-zoom-in" aria-label="Aumentar o zoom">A+</button>
+    </div>
+  </section>
+
+  <!-- ============ 3b. PLAYER DE ÁUDIO (Ouvir) ============ -->
+  <section id="view-audio" class="view" aria-label="Player de áudio" hidden>
+    <button type="button" class="btn btn--ghost" id="btn-back-library-audio">← Voltar para a biblioteca</button>
+
+    <div class="audio-head">
+      <img class="audio-cover" id="audio-cover" src="" alt="">
+      <div class="audio-head-text">
+        <h1 class="page-title audio-title" id="audio-title"></h1>
+        <p class="page-sub audio-author" id="audio-author"></p>
+        <p class="audio-chapter-now" id="audio-chapter-now"></p>
+        <p class="audio-resume" id="audio-resume" hidden></p>
+      </div>
+    </div>
+
+    <p class="audio-status" id="audio-status" role="status" hidden></p>
+
+    <!-- Sem controles nativos e sem link de download: a escuta é online,
+         capítulo a capítulo, pela URL assinada temporária do
+         armazenamento privado (Supabase ou Backblaze B2).
+         controlsList é só uma trava extra caso os controles
+         nativos apareçam em algum navegador. -->
+    <audio id="audio-element" preload="metadata" controlsList="nodownload"></audio>
+
+    <div class="audio-progress">
+      <span class="audio-time" id="audio-time-current">0:00</span>
+      <input type="range" id="audio-seek" min="0" max="1000" step="1" value="0"
+             aria-label="Progresso do capítulo">
+      <span class="audio-time" id="audio-time-duration">0:00</span>
+    </div>
+
+    <div class="audio-controls">
+      <button type="button" class="btn btn--ghost audio-skip" id="btn-audio-back15"
+              aria-label="Voltar 15 segundos">−15s</button>
+      <button type="button" class="btn btn--primary audio-play" id="btn-audio-play"
+              aria-label="Ouvir">▶ Ouvir</button>
+      <button type="button" class="btn btn--ghost audio-skip" id="btn-audio-fwd15"
+              aria-label="Avançar 15 segundos">+15s</button>
+    </div>
+
+    <div class="audio-speed" role="group" aria-label="Velocidade da narração">
+      <span class="audio-speed-label">Velocidade:</span>
+      <button type="button" class="btn btn--ghost audio-speed-btn is-active" data-speed="1">1×</button>
+      <button type="button" class="btn btn--ghost audio-speed-btn" data-speed="1.25">1,25×</button>
+      <button type="button" class="btn btn--ghost audio-speed-btn" data-speed="1.5">1,5×</button>
+    </div>
+
+    <h2 class="audio-chapters-title">Capítulos</h2>
+    <ol class="audio-chapters" id="audio-chapters"></ol>
+    <p class="library-foot">A escuta é feita aqui dentro, com a sua conta, capítulo a capítulo — nada é baixado para o aparelho, então precisa de internet. O player lembra onde você parou neste aparelho.</p>
+  </section>
+
+  <!-- ============ 4. PERFIL ============ -->
+  <section id="view-profile" class="view" aria-label="Perfil" hidden>
+    <h1 class="page-title">Perfil</h1>
+    <p class="page-sub" id="profile-email"></p>
+    <div class="profile-error" id="profile-error" role="alert" hidden></div>
+    <p class="profile-ok" id="profile-ok" role="status" hidden></p>
+
+    <form id="form-name" class="panel" novalidate>
+      <h2>Seu nome</h2>
+      <label class="field">
+        <span>Nome</span>
+        <input type="text" id="profile-name" autocomplete="name" placeholder="Como podemos te chamar?" required>
+      </label>
+      <button type="submit" class="btn btn--primary">Salvar nome</button>
+    </form>
+
+    <form id="form-password" class="panel" novalidate>
+      <h2>Trocar senha</h2>
+      <label class="field">
+        <span>Senha atual</span>
+        <input type="password" id="password-current" autocomplete="current-password" placeholder="Sua senha atual" required>
+      </label>
+      <label class="field">
+        <span>Nova senha</span>
+        <input type="password" id="password-new" autocomplete="new-password" placeholder="Mínimo de 8 caracteres" required>
+        <small class="hint">Mínimo de 8 caracteres</small>
+      </label>
+      <button type="submit" class="btn btn--primary">Trocar senha</button>
+    </form>
+
+    <div class="panel">
+      <h2>Assinatura</h2>
+      <p>A sua assinatura do clube Romance Gay+ custa <strong>R$ 9,90 por mês</strong> e a cobrança é feita pelo Mercado Pago. Para cancelar, basta encerrar o plano por lá.</p>
+    </div>
+  </section>
+
+  <!-- ============ 5. ADMINISTRAÇÃO ============ -->
+  <section id="view-admin" class="view" aria-label="Administração" hidden>
+    <h1 class="page-title">Administração</h1>
+    <p class="admin-restricted" id="admin-restricted" hidden>Área restrita ao administrador.</p>
+
+    <div id="admin-panels" hidden>
+      <div class="admin-error" id="admin-error" role="alert" hidden></div>
+
+      <div class="panel">
+        <h2>Estatísticas do negócio</h2>
+        <dl class="stats" id="admin-stats">
+          <div><dt>Total de membros</dt><dd id="stat-total-members">—</dd></div>
+          <div><dt>Membros neste mês</dt><dd id="stat-members-month">—</dd></div>
+          <div><dt>Crescimento vs mês passado</dt><dd id="stat-growth">—</dd></div>
+          <div><dt>Total de leituras</dt><dd id="stat-total-readings">—</dd></div>
+          <div><dt>Leituras neste mês</dt><dd id="stat-readings-month">—</dd></div>
+          <div><dt>Capítulos ouvidos (áudio)</dt><dd id="stat-total-listenings">—</dd></div>
+          <div><dt>Escutas neste mês</dt><dd id="stat-listenings-month">—</dd></div>
+          <div><dt>Receita mensal estimada</dt><dd id="stat-revenue">—</dd></div>
+        </dl>
+        <p class="fineprint">A receita é uma estimativa: total de contas criadas × R$ 9,90 da assinatura. Quem está com o pagamento em dia se confere na aba 'Clientes' do Mercado Pago.</p>
+        <h3>Romance mais lido</h3>
+        <p id="stat-most-read">Ainda não houve leituras. O romance mais lido aparece aqui assim que os membros começarem a ler os livros.</p>
+        <h3>Ranking de leituras</h3>
+        <ol class="ranking" id="stat-ranking"></ol>
+        <h3>Romance mais ouvido</h3>
+        <p id="stat-most-listened">Ainda não houve escutas. O romance mais ouvido aparece aqui assim que os membros começarem a ouvir os áudios.</p>
+        <h3>Ranking de áudio (capítulos ouvidos)</h3>
+        <ol class="ranking" id="stat-audio-ranking"></ol>
+        <h3>Gráfico: leituras × escutas (últimos 14 dias)</h3>
+        <div class="chart" id="chart-series" role="img" aria-label="Gráfico de barras de leituras e escutas por dia"></div>
+        <p class="fineprint"><span class="legend-dot legend-dot--read"></span> Leituras &nbsp; <span class="legend-dot legend-dot--listen"></span> Escutas (capítulos)</p>
+        <h3>Gráfico: livros mais lidos</h3>
+        <div class="chart" id="chart-reading" role="img" aria-label="Gráfico de barras dos livros mais lidos"></div>
+        <h3>Gráfico: livros mais ouvidos</h3>
+        <div class="chart" id="chart-audio" role="img" aria-label="Gráfico de barras dos livros mais ouvidos"></div>
+        <p id="stat-books-ready">Livros da biblioteca prontos para ler online: — de 29 livros</p>
+      </div>
+
+
+      <div class="panel" id="admin-search-console">
+        <h2>Estatísticas do Google (Search Console)</h2>
+        <p>Como o site <strong>romancegayplus.com.br</strong> aparece na pesquisa do Google: quantas pessoas viram o site, quantas clicaram, quais palavras buscaram e em que posição o site aparece.</p>
+        <dl class="stats">
+          <div><dt>Cliques vindos do Google</dt><dd>10</dd></div>
+          <div><dt>Última conferência</dt><dd>17/12/2026</dd></div>
+        </dl>
+        <div class="gsc-links">
+          <a class="gsc-link" href="https://search.google.com/search-console?resource_id=https%3A%2F%2Fromancegayplus.com.br%2F" target="_blank" rel="noopener"><strong>Visão geral</strong><span>Resumo do site no Google</span></a>
+          <a class="gsc-link" href="https://search.google.com/search-console/performance/search-analytics?resource_id=https%3A%2F%2Fromancegayplus.com.br%2F" target="_blank" rel="noopener"><strong>Desempenho</strong><span>Cliques, impressões, buscas e posição</span></a>
+          <a class="gsc-link" href="https://search.google.com/search-console/index?resource_id=https%3A%2F%2Fromancegayplus.com.br%2F" target="_blank" rel="noopener"><strong>Páginas indexadas</strong><span>Páginas que o Google conhece</span></a>
+          <a class="gsc-link" href="https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Fromancegayplus.com.br%2F" target="_blank" rel="noopener"><strong>Sitemaps</strong><span>Mapa do site enviado ao Google</span></a>
+        </div>
+        <p class="fineprint">Os botões abrem o relatório oficial do Google em outra aba, já no site romancegayplus.com.br. É preciso estar logado na conta do Google dona do site. O Google não mostra esses números dentro de outro site, por isso o painel leva direto para lá.</p>
+      </div>
+
+      <div class="panel">
+        <h2>Automação do cadastro</h2>
+        <p id="sync-status">Verificando o status da automação…</p>
+        <p id="sync-last">Última sincronização: —</p>
+        <p class="fineprint" id="sync-note" hidden></p>
+        <button type="button" class="btn btn--primary" id="btn-sync">Sincronizar agora</button>
+        <p class="sync-result" id="sync-result" role="status" hidden></p>
+      </div>
+
+      <div class="panel">
+        <h2>Como confirmar quem pagou</h2>
+        <p>Com a automação ligada, a confirmação é automática: a lista de assinantes pagos acima vem do Mercado Pago e libera os cadastros novos. A conferência manual continua como apoio: a assinatura é cobrada pelo Mercado Pago, e na aba 'Clientes' dos Planos de assinatura você confere quem está com o pagamento em dia e compara com as contas criadas abaixo. Quem criou a conta aqui com o mesmo e-mail da assinatura é assinante. Contas que já existiam continuam entrando normalmente — o bloqueio vale só para cadastros novos.</p>
+      </div>
+
+      <div class="panel">
+        <h2 id="paid-title">Assinantes pagos (0)</h2>
+        <ul class="account-list" id="paid-list"></ul>
+        <p class="empty" id="paid-empty">Nenhum assinante na lista ainda. Os e-mails pagos aparecem aqui depois da primeira sincronização com o Mercado Pago.</p>
+      </div>
+
+      <div class="panel">
+        <h2>Contas criadas</h2>
+        <ul class="account-list" id="accounts-list"></ul>
+        <p class="empty" id="accounts-empty" hidden>Nenhuma conta criada ainda.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer style="text-align:center; padding:24px 16px 32px; color:var(--muted); font-size:.92rem;">
+  <a href="mailto:romancegayplus@gmail.com?subject=Romance%20Gay%2B%20%E2%80%94%20Fale%20conosco" style="color:var(--magenta); font-weight:600;">Fale conosco: romancegayplus@gmail.com</a>
+</footer>
+
+<script type="module" src="app.js?v=20261217f"></script>
+</body>
+</html>
