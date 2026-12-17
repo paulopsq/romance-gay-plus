@@ -468,13 +468,6 @@
         html { scroll-behavior: auto; }
         .btn { transition: none; }
       }
-      .ranking-cols{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-      .ranking-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-      .ranking-item{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1px solid rgba(212,175,55,.45);border-radius:14px}
-      .ranking-item img{width:44px;border-radius:6px}
-      .ranking-pos{font-weight:800;color:#d4af37;min-width:30px}
-      .ranking-body{display:flex;flex-direction:column}
-      .ranking-empty{opacity:.75}
       .countdown-sec{text-align:center}
       .countdown-clock{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:800;color:#d4af37;font-variant-numeric:tabular-nums}
 
@@ -884,19 +877,6 @@
         </div>
       </section>
 
-            <!-- RANKING: MAIS LIDOS E OUVIDOS (item 6, 17/12/2026) -->
-      <section class="ranking-sec" id="ranking">
-        <div class="wrap">
-          <div class="sec-head">
-            <h2>🏆 Os mais lidos e ouvidos</h2>
-            <p>O que os assinantes do clube mais estão lendo e ouvindo agora.</p>
-          </div>
-          <div class="ranking-cols">
-            <div><h3>📖 Mais lidos</h3><ol class="ranking-list" id="ranking-read"><li class="ranking-empty">O ranking aparece assim que os assinantes começarem a ler.</li></ol></div>
-            <div><h3>🎧 Mais ouvidos</h3><ol class="ranking-list" id="ranking-listen"><li class="ranking-empty">O ranking aparece assim que os assinantes começarem a ouvir.</li></ol></div>
-          </div>
-        </div>
-      </section>
 
       <!-- BIBLIOTECA -->
       <section id="biblioteca">
@@ -1336,24 +1316,6 @@
       })();
     </script>
 
-    <script>
-      (function () {
-        function esc(t){var d=document.createElement('div');d.textContent=t||'';return d.innerHTML;}
-        function fill(id,items,kind){
-          var ol=document.getElementById(id); if(!ol||!items||!items.length) return;
-          ol.innerHTML=items.slice(0,5).map(function(it,i){
-            var unit=kind==='reading'?(it.count===1?'leitura':'leituras'):(it.count===1?'capítulo ouvido':'capítulos ouvidos');
-            return '<li class="ranking-item"><span class="ranking-pos">'+(i+1)+'º</span>'+
-              '<img src="assets/capa-'+esc(it.slug)+'.jpg" alt="" loading="lazy">'+
-              '<span class="ranking-body"><strong>'+esc(it.title)+'</strong><small>'+esc(it.author)+' · '+it.count+' '+unit+'</small></span></li>';
-          }).join('');
-        }
-        fetch('https://sstuqlnwkukmdjmibmyy.supabase.co/functions/v1/ranking',{headers:{apikey:'sb_publishable_NlN5u103v7MFIZHceJETfA_rKYzpKIc',Authorization:'Bearer sb_publishable_NlN5u103v7MFIZHceJETfA_rKYzpKIc'}})
-          .then(function(r){return r.json();})
-          .then(function(r){fill('ranking-read',r.mostRead,'reading');fill('ranking-listen',r.mostListened,'audio');})
-          .catch(function(){});
-      })();
-    </script>
 
     <script>
       (function () {
