@@ -529,7 +529,6 @@
           <a href="#categorias">Categorias</a>
           <a href="#trecho-do-dia">Trecho do dia</a>
         <a href="#biblioteca">Biblioteca</a>
-          <a href="#quiz">Quiz</a>
           <a href="#trilogias">Trilogias</a>
           <a href="#faq">FAQ</a>
         </nav>
@@ -548,7 +547,6 @@
         <a href="#categorias">Categorias</a>
         <a href="#trecho-do-dia">Trecho do dia</a>
         <a href="#biblioteca">Biblioteca</a>
-          <a href="#quiz">Quiz</a>
         <a href="#trilogias">Trilogias</a>
         <a href="#faq">FAQ</a>
       </nav>
@@ -911,32 +909,6 @@
           <p><strong id="countdown-title"></strong> <span id="countdown-author"></span> chega ao clube em:</p></div>
           <p class="countdown-clock" id="countdown-clock"></p>
           <p id="countdown-date"></p>
-        </div>
-      </section>
-
-            <!-- RANKING: MAIS LIDOS E OUVIDOS (item 6, 17/12/2026) -->
-      <section class="ranking-sec" id="ranking">
-        <div class="wrap">
-          <div class="sec-head">
-            <h2>🏆 Os mais lidos e ouvidos</h2>
-            <p>O que os assinantes do clube mais estão lendo e ouvindo agora.</p>
-          </div>
-          <div class="ranking-cols">
-            <div><h3>📖 Mais lidos</h3><ol class="ranking-list" id="ranking-read"><li class="ranking-empty">O ranking aparece assim que os assinantes começarem a ler.</li></ol></div>
-            <div><h3>🎧 Mais ouvidos</h3><ol class="ranking-list" id="ranking-listen"><li class="ranking-empty">O ranking aparece assim que os assinantes começarem a ouvir.</li></ol></div>
-          </div>
-        </div>
-      </section>
-
-
-      <!-- QUIZ: QUAL ROMANCE COMBINA COM VOCÊ (17/12/2026) -->
-      <section class="quiz-sec" id="quiz">
-        <div class="wrap">
-          <div class="sec-head">
-            <h2>💘 Qual romance combina com você?</h2>
-            <p>Responda 5 perguntinhas rápidas e descubra 3 romances do clube feitos para o seu momento.</p>
-          </div>
-          <div class="quiz-card-box"><div id="quiz-body"></div></div>
         </div>
       </section>
 
@@ -1381,25 +1353,6 @@
 
     <script>
       (function () {
-        function esc(t){var d=document.createElement('div');d.textContent=t||'';return d.innerHTML;}
-        function fill(id,items,kind){
-          var ol=document.getElementById(id); if(!ol||!items||!items.length) return;
-          ol.innerHTML=items.slice(0,5).map(function(it,i){
-            var unit=kind==='reading'?(it.count===1?'leitura':'leituras'):(it.count===1?'capítulo ouvido':'capítulos ouvidos');
-            return '<li class="ranking-item"><span class="ranking-pos">'+(i+1)+'º</span>'+
-              '<img src="assets/capa-'+esc(it.slug)+'.jpg" alt="" loading="lazy">'+
-              '<span class="ranking-body"><strong>'+esc(it.title)+'</strong><small>'+esc(it.author)+' · '+it.count+' '+unit+'</small></span></li>';
-          }).join('');
-        }
-        fetch('https://sstuqlnwkukmdjmibmyy.supabase.co/functions/v1/ranking',{headers:{apikey:'sb_publishable_NlN5u103v7MFIZHceJETfA_rKYzpKIc',Authorization:'Bearer sb_publishable_NlN5u103v7MFIZHceJETfA_rKYzpKIc'}})
-          .then(function(r){return r.json();})
-          .then(function(r){fill('ranking-read',r.mostRead,'reading');fill('ranking-listen',r.mostListened,'audio');})
-          .catch(function(){});
-      })();
-    </script>
-
-    <script>
-      (function () {
         fetch('https://sstuqlnwkukmdjmibmyy.supabase.co/functions/v1/next-launch',{headers:{apikey:'sb_publishable_NlN5u103v7MFIZHceJETfA_rKYzpKIc'}})
           .then(function(r){return r.json();})
           .then(function(r){
@@ -1419,40 +1372,6 @@
             }
             tick();
           }).catch(function(){});
-      })();
-    </script>
-
-    <script>
-      (function () {
-        var BOOKS = [{"slug": "a-melhor-idade-para-amar", "title": "A Melhor Idade para Amar", "author": "Theo Lemos", "tagline": "Eles passaram metade da vida procurando respostas. Agora, finalmente, encontraram motivos para amar.", "tags": ["praia", "recomeco", "fofo", "viagem", "emocionante"]}, {"slug": "a-parte-de-mim-que-faltava", "title": "A Parte de Mim que Faltava", "author": "Theo Lemos", "tagline": "Às vezes, é preciso abandonar a vida que imaginamos para descobrir quem realmente somos.", "tags": ["praia", "proibido", "drama", "casa", "emocionante"]}, {"slug": "a-sociedade-dos-desejos", "title": "A Sociedade dos Desejos", "author": "Milo Andrade", "tagline": "Muitas alianças. Poucas verdades.", "tags": ["cidade", "tres", "quente", "festa", "ousado"]}, {"slug": "entre-quatro", "title": "A Troca", "author": "Milo Andrade", "tagline": "Dois casamentos. Quatro homens. Uma troca de parceiros. Um segredo capaz de mudar tudo.", "tags": ["natureza", "tres", "quente", "viagem", "ousado"]}, {"slug": "amor-em-tempo-de-carnaval", "title": "Amor em Tempo de Carnaval", "author": "Luca Vasconcelos", "tagline": "No carnaval, tudo é permitido. Até se apaixonar.", "tags": ["cidade", "dois", "quente", "festa", "leve"]}, {"slug": "o-ultimo-segredo-de-nos-dois", "title": "Antes que o Passado Nos Alcance", "author": "Dante Ribeiro", "tagline": "Alguns amores sobrevivem ao tempo. Outros precisam sobreviver à verdade.", "tags": ["praia", "proibido", "misterio", "viagem", "emocionante"]}, {"slug": "colecionador-de-encontros", "title": "Colecionador de Encontros", "author": "Theo Lemos", "tagline": "Ele colecionava encontros. Até aprender a ficar.", "tags": ["cidade", "recomeco", "drama", "festa", "emocionante"]}, {"slug": "desejo-proibido", "title": "Desejo Proibido", "author": "Theo Lemos", "tagline": "O desejo não escolhe hora, lugar — nem estado civil.", "tags": ["cidade", "proibido", "quente", "casa", "drama"]}, {"slug": "do-odio-ao-desejo", "title": "Do Ódio ao Desejo", "author": "Luca Vasconcelos", "tagline": "Odiava ele de dia. Desejava ele de noite.", "tags": ["cidade", "dois", "quente", "trabalho", "leve"]}, {"slug": "entre-o-vento-e-o-mar", "title": "Entre o Vento e o Mar", "author": "Dante Ribeiro", "tagline": "O vento traz. O mar leva.", "tags": ["praia", "dois", "drama", "trabalho", "emocionante"]}, {"slug": "mare-de-desejo", "title": "Maré de Desejo", "author": "Luca Vasconcelos", "tagline": "A maré trouxe o que faltava.", "tags": ["praia", "proibido", "quente", "viagem", "emocionante"]}, {"slug": "naufragos-do-destino", "title": "Náufragos do Destino", "author": "Dante Ribeiro", "tagline": "Quando o mundo desaparece, o amor se torna a única esperança.", "tags": ["natureza", "dois", "drama", "viagem", "emocionante"]}, {"slug": "nosso-segredo", "title": "Nosso Segredo", "author": "Milo Andrade", "tagline": "Três homens. Um amor escondido. Uma verdade impossível de silenciar.", "tags": ["cidade", "tres", "drama", "casa", "emocionante"]}, {"slug": "o-amor-que-eu-escondia", "title": "O Amor que Eu Escondia", "author": "Luca Vasconcelos", "tagline": "O primeiro amor não se escolhe. Ele chega — e muda tudo.", "tags": ["cidade", "dois", "fofo", "casa", "emocionante"]}, {"slug": "o-jogo-da-pegacao", "title": "O Jogo da Pegação", "author": "Theo Lemos", "tagline": "Quem pega por esporte, um dia é pego.", "tags": ["praia", "dois", "quente", "festa", "leve"]}, {"slug": "o-preco-da-lealdade", "title": "O Preço da Lealdade", "author": "Dante Ribeiro", "tagline": "A lealdade tem um preço. O amor não tem.", "tags": ["outro", "dois", "drama", "viagem", "epico"]}, {"slug": "o-reino-dos-tres-reis", "title": "O Reino dos Três Reis", "author": "Hugo Barros", "tagline": "Três coroas. Três corações. Um amor capaz de destruir ou salvar o mundo.", "tags": ["outro", "tres", "misterio", "casa", "epico"]}, {"slug": "o-terceiro-de-nos-dois", "title": "O Terceiro de Nós Dois", "author": "Hugo Barros", "tagline": "O amor não segue regras. Ele cria as próprias.", "tags": ["praia", "tres", "drama", "viagem", "emocionante"]}, {"slug": "entre-tres-desejos", "title": "O Triângulo", "author": "Milo Andrade", "tagline": "Quando amar dois homens deixa de ser uma escolha.", "tags": ["cidade", "tres", "quente", "casa", "ousado"]}, {"slug": "o-verao-de-nos-tres", "title": "O Verão que Nos Uniu", "author": "Hugo Barros", "tagline": "Alguns amores duram um verão — e ficam para sempre.", "tags": ["praia", "tres", "quente", "viagem", "leve"]}, {"slug": "onde-o-amor-cabe-em-tres", "title": "Onde o Amor Cabe em Três", "author": "Hugo Barros", "tagline": "O amor não se divide. Ele se multiplica.", "tags": ["praia", "tres", "fofo", "casa", "emocionante"]}, {"slug": "quando-nossos-corpos-mentem", "title": "Quando Nossos Corpos Mentem", "author": "Dante Ribeiro", "tagline": "Há desejos que a boca nega, mas o corpo insiste em revelar.", "tags": ["praia", "proibido", "misterio", "trabalho", "ousado"]}, {"slug": "rivais-na-pista", "title": "Rivais na Pista", "author": "Theo Lemos", "tagline": "A velocidade era sua paixão. O amor, seu maior risco.", "tags": ["cidade", "proibido", "quente", "trabalho", "ousado"]}, {"slug": "terra-a-vista", "title": "Terra à Vista", "author": "Milo Andrade", "tagline": "Eles vieram de mundos diferentes. Encontraram um no outro uma razão para desafiar o próprio destino.", "tags": ["outro", "dois", "drama", "viagem", "epico"]}, {"slug": "tres-homens-e-uma-cama", "title": "Uma Cama para Três", "author": "Hugo Barros", "tagline": "O desejo os aproximou. O amor os manteve juntos.", "tags": ["praia", "tres", "quente", "viagem", "leve"]}, {"slug": "um-amor-de-peso", "title": "Um Amor de Peso", "author": "Theo Lemos", "tagline": "Eles tinham beleza, músculos e confiança. Ele tinha o coração que os dois queriam conquistar.", "tags": ["cidade", "tres", "fofo", "trabalho", "leve"]}];
-        var QUESTIONS = [["Que clima você quer agora?", [["praia", "🏖️ Praia e verão"], ["cidade", "🌃 Cidade e noite"], ["natureza", "🌿 Natureza e aventura"], ["outro", "👑 Outro tempo, outro mundo"]]], ["Que tipo de relação te prende?", [["dois", "💘 Dois homens, um amor"], ["tres", "🔥 Três (ou mais) corações"], ["proibido", "🤫 Proibido e cheio de segredo"], ["recomeco", "🌅 Recomeço e maturidade"]]], ["Qual o tom ideal?", [["fofo", "🥰 Fofo e romântico"], ["quente", "🌶️ Quente, sem freio"], ["drama", "💔 Drama que aperta o peito"], ["misterio", "🕵️ Mistério e reviravolta"]]], ["Onde a história acontece?", [["festa", "🎉 Festa e balada"], ["trabalho", "💼 Trabalho e rivalidade"], ["viagem", "✈️ Viagem e lugar novo"], ["casa", "🏠 Casa, família e rotina"]]], ["Como você quer sair da leitura?", [["leve", "😄 Leve e sorrindo"], ["emocionante", "🥹 Emocionado"], ["ousado", "😈 Provocado e ousado"], ["epico", "⚔️ Como quem viveu uma saga"]]]];
-        var step = 0, answers = [];
-        function esc(t){var d=document.createElement('div');d.textContent=t||'';return d.innerHTML;}
-        function render(){
-          var body=document.getElementById('quiz-body'); if(!body) return;
-          if(step<QUESTIONS.length){
-            var q=QUESTIONS[step];
-            body.innerHTML='<p class="quiz-progress">Pergunta '+(step+1)+' de '+QUESTIONS.length+'</p>'+
-              '<p class="quiz-question">'+esc(q[0])+'</p><div class="quiz-options">'+
-              q[1].map(function(o){return '<button type="button" class="quiz-option" data-quiz="'+esc(o[0])+'">'+esc(o[1])+'</button>';}).join('')+
-              '</div>'+(step?'<button type="button" class="quiz-back" id="quiz-back">← Voltar</button>':'');
-            body.querySelectorAll('[data-quiz]').forEach(function(b){b.addEventListener('click',function(){answers[step]=b.dataset.quiz;step++;render();});});
-            var back=document.getElementById('quiz-back');
-            if(back) back.addEventListener('click',function(){step--;render();});
-            return;
-          }
-          var top=BOOKS.map(function(b){return {b:b,s:answers.filter(function(a){return b.tags.indexOf(a)>=0;}).length};})
-            .sort(function(x,y){return y.s-x.s||x.b.title.localeCompare(y.b.title);}).slice(0,3);
-          body.innerHTML='<p class="quiz-question">✨ Estes combinam com você:</p><div class="quiz-results">'+
-            top.map(function(it,i){var b=it.b;return '<article class="quiz-result"><img src="assets/capa-'+esc(b.slug)+'.jpg" alt="Capa do romance '+esc(b.title)+'" loading="lazy"><div>'+
-              '<p class="quiz-rank">'+(i+1)+'ª indicação · '+it.s+' de '+QUESTIONS.length+' combinações</p><h3>'+esc(b.title)+'</h3>'+
-              '<p class="book-author">de '+esc(b.author)+'</p><p class="quiz-tagline">&ldquo;'+esc(b.tagline)+'&rdquo;</p></div></article>';}).join('')+
-            '</div><p class="pay-note">Todos inclusos na assinatura, para ler e ouvir na área de membros. <strong>Inscrições abertas</strong> — R$ 9,90/mês.</p>'+
-            '<p style="margin:16px 0 0;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#biblioteca">Ver na Biblioteca</a>'+
-            '<button type="button" class="btn btn-ghost" id="quiz-again">↻ Refazer o quiz</button></p>';
-          document.getElementById('quiz-again').addEventListener('click',function(){step=0;answers=[];render();});
-        }
-        render();
       })();
     </script>
 
