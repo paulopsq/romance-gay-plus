@@ -151,6 +151,21 @@
       .hero-tag { font-size: clamp(1.25rem, 2.6vw, 1.6rem); line-height: 1.35; margin: 20px 0 0; color: #fff; font-weight: 500; max-width: 34ch; }
       .hero-sub { margin: 14px 0 0; color: var(--ink-soft); max-width: 46ch; }
       .hero-cta { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+      /* ---------- Hero notebook/desktop: preencher a largura (18/12/2026) ---------- */
+      @media (min-width: 861px) {
+        .hero { display: flex; align-items: center; min-height: min(840px, calc(100svh - 72px)); }
+        .hero-img { object-position: 68% 30%; }
+        .hero-shade {
+          background:
+            linear-gradient(90deg, rgba(13,4,25,0.95) 0%, rgba(13,4,25,0.82) 46%, rgba(13,4,25,0.30) 78%, rgba(13,4,25,0.35) 100%),
+            linear-gradient(0deg, var(--bg) 0%, rgba(21,8,38,0) 34%);
+        }
+        .hero .wrap { width: 100%; max-width: none; padding: 0 clamp(40px, 4.5vw, 88px); }
+        .hero-inner { max-width: 800px; padding: 72px 0 84px; }
+        .hero h1 { font-size: clamp(4.2rem, 6vw, 5.6rem); }
+        .hero-tag { font-size: clamp(1.55rem, 2.2vw, 1.85rem); max-width: 40ch; }
+        .hero-sub { font-size: 1.12rem; max-width: 58ch; }
+      }
       .handle-text { display: inline-flex; align-items: center; padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, 0.06); color: #fff; font-weight: 600; }
       .pay-note { color: var(--ink-soft); font-size: 0.95rem; margin: 0; }
       .pay-note strong { color: #fff; }
