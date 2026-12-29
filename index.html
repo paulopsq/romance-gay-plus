@@ -89,6 +89,18 @@
       }
       .topnav a:hover { color: #fff; background: rgba(255,255,255,0.07); }
 
+      /* ---------- Idioma PT|ES: sempre visível, fora do menu ---------- */
+      .lang-switch { display: inline-flex; flex: none; border: 1px solid rgba(255,255,255,0.4); border-radius: 999px; overflow: hidden; }
+      .lang-switch a { color: var(--ink-soft); text-decoration: none; font-weight: 700; font-size: 0.85rem; line-height: 1; padding: 8px 10px; }
+      .lang-switch a[aria-current="page"] { background: var(--magenta); color: #fff; }
+      .topbar-assinar-short { display: none; }
+      @media (max-width: 600px) {
+        .topbar .badge18 { display: none; }
+        .lang-switch a { padding: 8px 8px; font-size: 0.8rem; }
+        .topbar-assinar-full { display: none; }
+        .topbar-assinar-short { display: inline; }
+      }
+
       /* ---------- Menu hambúrguer (celular e tablet) ---------- */
       .menu-btn {
         display: none;
@@ -539,6 +551,7 @@
       <div class="wrap topbar-inner">
         <a class="brand" href="#topo">Romance Gay<span class="plus">+</span></a>
         <span class="badge18" title="Conteúdo exclusivo para maiores de 18 anos">18+</span>
+        <nav class="lang-switch" aria-label="Idioma"><a href="./" aria-current="page" lang="pt-BR">PT</a><a href="es/" hreflang="es" lang="es">ES</a></nav>
         <nav class="topnav" aria-label="Seções do site">
           <a href="#como-funciona">Como funciona</a>
           <a href="#o-que-voce-recebe">O que você recebe</a>
@@ -547,10 +560,10 @@
           <a href="#trecho-do-dia">Trecho do dia</a>
         <a href="#biblioteca">Biblioteca</a>
           <a href="#trilogias">Trilogias</a>
-          <a href="#faq">FAQ</a><a href="./" aria-current="page" style="color:#fff;font-weight:800">PT</a><a href="es/" hreflang="es" lang="es">ES</a>
+          <a href="#faq">FAQ</a>
         </nav>
         <a class="btn btn-ghost btn-small topbar-entrar" href="https://paulopsq.github.io/romance-gay-plus-membros/" target="_blank" rel="noopener">Já sou assinante</a>
-        <a class="btn btn-small topbar-assinar" href="https://mpago.la/2sb6sEB" target="_blank" rel="noopener">Assinar — R$ 9,90/mês</a>
+        <a class="btn btn-small topbar-assinar" href="https://mpago.la/2sb6sEB" target="_blank" rel="noopener"><span class="topbar-assinar-full">Assinar — R$ 9,90/mês</span><span class="topbar-assinar-short">Assinar R$ 9,90</span></a>
         <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu de navegação">
           <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -558,6 +571,7 @@
       </div>
       <nav class="mobile-menu" id="mobile-menu" aria-label="Seções do site">
         <a href="https://paulopsq.github.io/romance-gay-plus-membros/" target="_blank" rel="noopener">Já sou assinante</a>
+        <a href="es/" hreflang="es" lang="es">Español (ES)</a>
         <a href="#como-funciona">Como funciona</a>
         <a href="#o-que-voce-recebe">O que você recebe</a>
         <a href="#plano">Plano</a>
